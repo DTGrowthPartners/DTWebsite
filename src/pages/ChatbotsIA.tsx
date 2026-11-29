@@ -6,12 +6,37 @@ import TestimonialsSection from "@/components/home/TestimonialsSection";
 import Aurora from "@/components/effects/Aurora";
 import AnimatedCounter from "@/components/animations/AnimatedCounter";
 import SEO from "@/components/SEO";
+import FaqSection, { faqSchema, type Faq } from "@/components/FaqSection";
 import { motion } from "framer-motion";
 import { Inbox, Sparkles, RefreshCcw, Zap, CalendarCheck, ShieldCheck, Users, ArrowRight, ArrowUpRight, Bot, Phone, MoreVertical, Smile, Mic, Camera } from "lucide-react";
 import videoHero from "@/assets/chatbots/video-hero.mp4";
 
 const WA = (text: string) => `https://wa.me/573007189383?text=${encodeURIComponent(text)}`;
 const WA_MAIN = WA("Hola DT Growth Partners, quiero un chatbot con IA para mi negocio");
+
+
+const chatbotsFaqs: Faq[] = [
+  {
+    question: "¿En qué canales funciona el chatbot?",
+    answer: "En WhatsApp, Instagram y Messenger. Los mensajes de los tres canales llegan a una sola bandeja para que ningún lead se pierda.",
+  },
+  {
+    question: "¿Qué puede hacer el chatbot con IA?",
+    answer: "Responde en segundos, califica leads con las preguntas correctas, comparte el catálogo, agenda citas, envía confirmaciones y recordatorios y comparte datos de pago. Cuando hace falta, pasa la conversación a una persona del equipo.",
+  },
+  {
+    question: "¿Cuánto tarda la implementación?",
+    answer: "La implementación se hace en semanas. Entrenamos el bot con la información de tu negocio y con límites claros: responde solo lo que debe y con tu tono.",
+  },
+  {
+    question: "¿El chatbot reemplaza a mi equipo de ventas?",
+    answer: "No: atiende cientos de conversaciones simultáneas y tu equipo entra solo cuando hay una venta que cerrar. Así el mismo equipo atiende hasta 3 veces más conversaciones.",
+  },
+  {
+    question: "¿Puedo probarlo antes de contratar?",
+    answer: "Sí. Puedes escribir a nuestro WhatsApp para ver un bot en acción, y te hacemos una demo con tu caso real. No hay permanencias.",
+  },
+];
 
 const chatbotsServiceSchema = {
   "@context": "https://schema.org",
@@ -242,7 +267,7 @@ const ChatbotsIA = () => {
         title="Chatbots con IA para WhatsApp en Cartagena | DT Growth Partners"
         description="Chatbots con IA que responden, califican leads y agendan citas 24/7 en WhatsApp e Instagram. Tu mejor vendedor trabaja sin descanso."
         canonical="https://dtgrowthpartners.com/servicios/chatbots"
-        jsonLd={chatbotsServiceSchema}
+        jsonLd={[chatbotsServiceSchema, faqSchema(chatbotsFaqs)]}
       />
       <Navigation />
 
@@ -546,6 +571,7 @@ const ChatbotsIA = () => {
           </div>
         </section>
 
+        <FaqSection faqs={chatbotsFaqs} />
         <ContactFormSection />
       </main>
 

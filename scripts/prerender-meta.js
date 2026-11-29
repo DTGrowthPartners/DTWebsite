@@ -12,6 +12,94 @@ const distDir = path.resolve(__dirname, "../dist");
 
 const BASE_URL = "https://dtgrowthpartners.com";
 
+// Contenido real de cada ruta (texto + schema), generado con
+// scripts/extract-seo-content.cjs. Si falta, se usa el casco resumido.
+const contentPath = path.resolve(__dirname, "seo-content.json");
+const SEO_CONTENT = fs.existsSync(contentPath) ? JSON.parse(fs.readFileSync(contentPath, "utf-8")) : {};
+
+// Organización: va en TODAS las páginas para que la IA asocie cada URL con la
+// misma entidad (nombre, ciudad, contacto). Sin aggregateRating: solo se debe
+// declarar con reseñas reales visibles en la página.
+const ORG = {
+  "@context": "https://schema.org",
+  "@type": "MarketingAgency",
+  "@id": `${BASE_URL}/#organization`,
+  name: "DT Growth Partners",
+  alternateName: ["DTGP", "DT Growth"],
+  url: `${BASE_URL}/`,
+  logo: `${BASE_URL}/images/DT-GROWTH-LOGO.png`,
+  image: `${BASE_URL}/og-image.jpg`,
+  description: "Agencia de marketing digital y crecimiento en Cartagena, Colombia: Meta Ads, desarrollo web, chatbots con IA para WhatsApp, automatizaciones y software hotelero.",
+  founder: { "@type": "Person", name: "Dairo Traslaviña" },
+  telephone: "+573007189383",
+  email: "info@dtgrowthpartners.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Centro de Convenciones Cartagena de Indias, tercer piso",
+    addressLocality: "Cartagena",
+    addressRegion: "Bolívar",
+    addressCountry: "CO",
+  },
+  areaServed: [{ "@type": "City", name: "Cartagena" }, { "@type": "Country", name: "Colombia" }],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "08:00",
+    closes: "18:00",
+  },
+  knowsAbout: ["Meta Ads", "Publicidad en Facebook e Instagram", "WhatsApp marketing", "Chatbots con IA", "Desarrollo web", "Automatizaciones", "Software de gestión hotelera"],
+  sameAs: [
+    "https://www.instagram.com/dtgrowthpartners/",
+    "https://www.linkedin.com/company/dtgrowth",
+  ],
+};
+
+const CASES = [
+  ["/casos-exito/retail-bebidas", "Retail de bebidas: de ROAS 1.3x a $29.2M COP en ventas con Meta Ads"],
+  ["/casos-exito/escalamiento-trimestral", "E-commerce: +92% en ventas en 6 meses, de $65.2M a $125.6M COP"],
+  ["/casos-exito/reconocimiento-local-restaurante", "Restaurante local: 440 mil personas alcanzadas con $407 USD"],
+];
+
+function jsonLdFor(route) {
+  const url = route.path === "/" ? `${BASE_URL}/` : `${BASE_URL}${route.path}`;
+  const fromApp = (SEO_CONTENT[route.path]?.ld || [])
+    // La entidad de la empresa ya va en ORG (versión completa y sin rating)
+    .filter((s) => !["MarketingAgency", "Organization", "LocalBusiness"].includes(s["@type"]))
+    .map((s) => { const c = { ...s }; delete c.aggregateRating; return c; });
+  // Los bloques que la app vuelve a insertar con Helmet se marcan para que
+  // main.tsx los quite al montar (si no, Google vería el FAQPage duplicado).
+  const fromAppSet = new Set(fromApp);
+  const blocks = [ORG, ...fromApp];
+  if (route.path !== "/") {
+    const crumbs = [{ name: "Inicio", item: `${BASE_URL}/` }];
+    if (route.path.startsWith("/servicios/")) crumbs.push({ name: "Servicios", item: `${BASE_URL}/#servicios` });
+    if (route.path.startsWith("/casos-exito/")) crumbs.push({ name: "Casos de éxito", item: `${BASE_URL}/#casos` });
+    crumbs.push({ name: route.title.split("|")[0].trim(), item: url });
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
+    });
+  }
+  if (route.path.startsWith("/casos-exito/")) {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: route.title.split("|")[0].trim(),
+      description: route.description,
+      url,
+      image: `${BASE_URL}/og-image.jpg`,
+      author: { "@id": `${BASE_URL}/#organization` },
+      publisher: { "@id": `${BASE_URL}/#organization` },
+      inLanguage: "es-CO",
+    });
+  }
+  // "<" escapado: evita que un texto cierre el <script> antes de tiempo
+  return blocks
+    .map((b) => `<script type="application/ld+json"${fromAppSet.has(b) ? " data-prerender-ld" : ""}>${JSON.stringify(b).replace(/</g, "\\u003c")}</script>`)
+    .join("\n    ");
+}
+
 // Each route with its unique SEO meta data
 const routes = [
   {
@@ -159,7 +247,22 @@ const HOME_BODY = `
       <h2>Contacto</h2>
       <p>Cartagena de Indias Convention Center, Third Floor. Lunes a viernes de 8:00 a.m. a 6:00 p.m. Escríbenos a info@dtgrowthpartners.com o al WhatsApp +57 300 718 9383 para agendar una sesión estratégica gratuita de 25 minutos.</p>`;
 
+const SITE_LINKS = `
+      <h2>Casos de éxito</h2>
+      <ul>${CASES.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>
+      <p><a href="/">DT Growth Partners — Agencia de marketing digital en Cartagena</a> · <a href="/servicios/chatbots">Chatbots con IA</a> · <a href="/#nosotros">Nosotros</a> · <a href="/#metodo">El método DT</a> · <a href="/#contacto">Contacto</a> · <a href="/llms.txt">Resumen para asistentes de IA</a></p>`;
+
 function staticShell(route) {
+  const extracted = SEO_CONTENT[route.path]?.html;
+  if (extracted) {
+    // Contenido real de la página; si no trae H1 se agrega el del título
+    const h1 = /<h1[ >]/.test(extracted) ? "" : `<h1>${route.h1 ?? route.title.split("|")[0].trim()}</h1>`;
+    return `<div id="root"><div style="max-width:760px;margin:0 auto;padding:96px 24px;color:#e6e9f5;font-family:Manrope,system-ui,sans-serif;line-height:1.6;opacity:0;animation:seo-shell-in .5s ease-out .7s forwards">
+      <p><a href="/" style="color:#8fd8ff">DT Growth Partners</a></p>
+      ${h1}${extracted}
+      ${SERVICES_NAV}${SITE_LINKS}
+    </div></div>`;
+  }
   const h1 = route.h1 ?? route.title.split("|")[0].trim();
   const isHome = route.path === "/";
   const body = isHome
@@ -235,8 +338,9 @@ function generateRouteHtml(templateHtml, route) {
   // Inject static SEO content into #root (crawlers without JS see real content)
   html = html.replace(/<div id="root">.*?<\/div>/s, staticShell(route));
 
-  // Keyframe para el fade retardado del casco
-  html = html.replace("</head>", "<style>@keyframes seo-shell-in{to{opacity:1}}</style></head>");
+  // Keyframe para el fade retardado del casco + schema en el HTML estático
+  // (antes solo existía tras ejecutar JS; los bots de IA no lo veían)
+  html = html.replace("</head>", `<style>@keyframes seo-shell-in{to{opacity:1}}</style>\n    ${jsonLdFor(route)}\n  </head>`);
 
   return html;
 }
@@ -265,3 +369,24 @@ for (const route of routes) {
 }
 
 console.log(`\n✅ Pre-rendered meta tags for ${count} routes.`);
+
+// llms-full.txt: el texto completo de cada página en Markdown, para que un
+// asistente de IA lea todo el sitio en una sola petición.
+const toMd = (html) => html
+  .replace(/<h([1-6])>(.*?)<\/h\1>/g, (_, n, t) => `\n${"#".repeat(Math.min(+n + 1, 6))} ${t}\n`)
+  .replace(/<li>(.*?)<\/li>/g, "- $1")
+  .replace(/<blockquote>(.*?)<\/blockquote>/g, "> $1")
+  .replace(/<a href="([^"]+)">(.*?)<\/a>/g, (_, h, t) => `[${t}](${h.startsWith("/") ? BASE_URL + h : h})`)
+  .replace(/<\/?(p|ul)>/g, "")
+  .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  .replace(/\n{3,}/g, "\n\n")
+  .trim();
+const llmsIntro = fs.readFileSync(path.join(distDir, "llms.txt"), "utf-8").split("\n## ")[0].trim();
+const seenFull = new Set();
+const sections = routes
+  .filter((r) => SEO_CONTENT[r.path] && !seenFull.has(SEO_CONTENT[r.path].html) && seenFull.add(SEO_CONTENT[r.path].html))
+  .map((r) => `---\n\n# ${r.title.split("|")[0].trim()}\n\nURL: ${r.path === "/" ? BASE_URL + "/" : BASE_URL + r.path}\n\n${toMd(SEO_CONTENT[r.path].html)}`);
+if (sections.length) {
+  fs.writeFileSync(path.join(distDir, "llms-full.txt"), `${llmsIntro}\n\n${sections.join("\n\n")}\n`);
+  console.log(`✅ llms-full.txt con ${sections.length} páginas.`);
+}

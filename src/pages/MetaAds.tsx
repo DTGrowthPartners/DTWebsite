@@ -17,11 +17,36 @@ import adCartagena from "@/assets/ads/ad-cartagena.webp";
 import Aurora from "@/components/effects/Aurora";
 import AnimatedCounter from "@/components/animations/AnimatedCounter";
 import SEO from "@/components/SEO";
+import FaqSection, { faqSchema, type Faq } from "@/components/FaqSection";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Target, BarChart3, TrendingUp, CheckCircle2, ArrowRight, ArrowUpRight, Heart, MessageCircle, Send, Bookmark } from "lucide-react";
 
 const WA = (text: string) => `https://wa.me/573007189383?text=${encodeURIComponent(text)}`;
+
+
+const metaAdsFaqs: Faq[] = [
+  {
+    question: "¿Cuánto cuesta la gestión de Meta Ads con DT Growth Partners?",
+    answer: "Hay tres planes mensuales: Starter $2.000.000 COP, Growth $3.500.000 COP y Scale $5.000.000 COP. A cada uno se suma el 10% de la inversión en anuncios; el presupuesto de pauta va aparte de la tarifa de gestión.",
+  },
+  {
+    question: "¿Qué incluye cada plan?",
+    answer: "Starter: reunión mensual 1:1, pruebas A/B, optimización de anuncios, segmentación y reporte mensual. Growth suma reunión quincenal, contenido publicitario, optimización de embudos y análisis de competencia. Scale suma reunión semanal, administración total de campañas, contenido multimedia profesional, remarketing avanzado y consultoría 1:1.",
+  },
+  {
+    question: "¿Hay permanencia mínima?",
+    answer: "No. Trabajamos sin permanencias.",
+  },
+  {
+    question: "¿En qué plataformas manejan publicidad?",
+    answer: "Principalmente Meta: Facebook, Instagram y anuncios con destino a WhatsApp (Feed, Historias, Reels y Marketplace). También gestionamos campañas en TikTok y YouTube.",
+  },
+  {
+    question: "¿Puedo pedir una auditoría de mis campañas actuales?",
+    answer: "Sí. La auditoría no tiene costo y respondemos en menos de 24 horas. Si ya inviertes en Ads y no estás escalando, revisamos estrategia, segmentación, creativos y medición.",
+  },
+];
 
 const metaAdsServiceSchema = {
   "@context": "https://schema.org",
@@ -286,7 +311,7 @@ const MetaAds = () => {
         title="Meta Ads en Cartagena | Publicidad en Facebook e Instagram | DT Growth Partners"
         description="Agencia especializada en Meta Ads en Cartagena. Campañas de anuncios en Facebook e Instagram que generan ventas reales. Resultados medibles."
         canonical="https://dtgrowthpartners.com/servicios/meta-ads"
-        jsonLd={metaAdsServiceSchema}
+        jsonLd={[metaAdsServiceSchema, faqSchema(metaAdsFaqs)]}
       />
       <Navigation />
 
@@ -724,6 +749,7 @@ const MetaAds = () => {
           </div>
         </section>
 
+        <FaqSection faqs={metaAdsFaqs} />
         <ContactFormSection />
       </main>
 

@@ -6,6 +6,7 @@ import { MotifFlow } from "@/components/home/ServicesHorizontal";
 import Aurora from "@/components/effects/Aurora";
 import AnimatedCounter from "@/components/animations/AnimatedCounter";
 import SEO from "@/components/SEO";
+import { faqSchema } from "@/components/FaqSection";
 import { motion } from "framer-motion";
 import { Workflow, LineChart, Bot, ArrowRight, ArrowUpRight, Quote, Slack, FileText } from "lucide-react";
 import { siGmail, siWhatsapp, siShopify, siHubspot } from "simple-icons";
@@ -222,6 +223,17 @@ const SistemasAutomatizaciones = () => {
         title="Automatizaciones e IA para Empresas en Cartagena | DT Growth Partners"
         description="Automatiza tu negocio con IA. Flujos, chatbots y agentes inteligentes para empresas en Cartagena. Trabaja menos, crece más."
         canonical="https://dtgrowthpartners.com/servicios/sistemas-automatizaciones"
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            serviceType: "Automatizaciones e IA para empresas",
+            provider: { "@type": "Organization", name: "DT Growth Partners", url: "https://dtgrowthpartners.com" },
+            areaServed: { "@type": "City", name: "Cartagena" },
+            description: "Flujos automatizados y agentes de IA que conectan WhatsApp, Gmail, Shopify, Slack y tu CRM para que el equipo se enfoque en lo importante.",
+          },
+          faqSchema(FAQS),
+        ]}
       />
       <Navigation />
 

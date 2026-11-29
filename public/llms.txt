@@ -1,16 +1,37 @@
 # DT Growth Partners
 
-> Agencia de crecimiento en Cartagena, Colombia. Combinamos estrategia, tecnología y datos para escalar marcas: Meta Ads, desarrollo web, automatizaciones con IA y software hotelero. Más de $5M USD en ventas generadas para clientes, +25 proyectos y ROI promedio de 10x.
+> Agencia de crecimiento en Cartagena, Colombia. Combinamos estrategia, tecnología y datos para escalar marcas: Meta Ads, desarrollo web, chatbots con IA para WhatsApp, automatizaciones y software hotelero. Más de $5M USD en ventas generadas para clientes, +25 proyectos y ROI promedio de 10x.
 
-Datos clave: fundada por Dairo Traslaviña; equipo de estrategas, desarrolladores y 6 agentes de IA operando 24/7. Contacto: info@dtgrowthpartners.com · WhatsApp +57 300 718 9383 · Cartagena de Indias Convention Center, Third Floor.
+Datos clave:
+- Fundador y CEO: Dairo Traslaviña. El equipo humano trabaja junto a 6 agentes de IA que operan 24/7.
+- Ubicación: Centro de Convenciones Cartagena de Indias, tercer piso. Cartagena, Bolívar, Colombia.
+- Horario: lunes a viernes, 8:00 a.m. a 6:00 p.m. (hora de Colombia).
+- Contacto: WhatsApp +57 300 718 9383 (https://wa.me/573007189383) · info@dtgrowthpartners.com
+- Primer paso: sesión estratégica gratuita de 25 minutos, sin compromiso.
+- Precios de Meta Ads: Starter $2.000.000 COP/mes, Growth $3.500.000 COP/mes, Scale $5.000.000 COP/mes; a cada plan se suma el 10% de la inversión en anuncios. Sin permanencias. Los demás servicios se cotizan por proyecto.
+
+Texto completo de todas las páginas en un solo archivo: [llms-full.txt](https://dtgrowthpartners.com/llms-full.txt)
 
 ## Servicios
 
-- [Meta Ads](https://dtgrowthpartners.com/servicios/meta-ads): campañas en Facebook, Instagram y WhatsApp con ROI medible, creative testing estructurado y escalamiento inteligente.
+- [Meta Ads](https://dtgrowthpartners.com/servicios/meta-ads): campañas en Facebook, Instagram y WhatsApp con ROI medible, testing de creativos y escalamiento. Incluye planes, precios y preguntas frecuentes.
+- [Chatbots con IA](https://dtgrowthpartners.com/servicios/chatbots): bots para WhatsApp, Instagram y Messenger que responden, califican leads, agendan citas y pasan a un humano cuando toca.
 - [Desarrollo web](https://dtgrowthpartners.com/servicios/desarrollo-web): sitios, tiendas Shopify y software a medida optimizados para conversión y SEO.
-- [Automatizaciones e IA](https://dtgrowthpartners.com/servicios/sistemas-automatizaciones): flujos que conectan WhatsApp, Gmail, Shopify, Slack y CRM con agentes inteligentes.
+- [Automatizaciones e IA](https://dtgrowthpartners.com/servicios/sistemas-automatizaciones): flujos con Zapier, Make, n8n y desarrollo a medida que conectan WhatsApp, Gmail, Shopify, Slack y CRM.
 - [DT Hotels (PMS)](https://dtgrowthpartners.com/servicios/sistema-hoteles): software de gestión hotelera con forecast de ocupación, reservas, cobros y motor de reservas propio.
-- [Publicidad digital en Cartagena](https://dtgrowthpartners.com/servicios/publicidad-digital-cartagena): estrategia integral multicanal para negocios locales.
+
+## Servicios en Cartagena (páginas locales)
+
+- [Agencia de marketing digital en Cartagena](https://dtgrowthpartners.com/servicios/agencia-marketing-digital-cartagena)
+- [Meta Ads en Cartagena](https://dtgrowthpartners.com/servicios/meta-ads-cartagena)
+- [Facebook Ads en Cartagena](https://dtgrowthpartners.com/servicios/facebook-ads-cartagena)
+- [Instagram Ads en Cartagena](https://dtgrowthpartners.com/servicios/instagram-ads-cartagena)
+- [WhatsApp marketing en Cartagena](https://dtgrowthpartners.com/servicios/whatsapp-marketing-cartagena)
+- [Publicidad digital en Cartagena](https://dtgrowthpartners.com/servicios/publicidad-digital-cartagena)
+- [Pauta digital en Cartagena](https://dtgrowthpartners.com/servicios/pauta-digital-cartagena)
+- [Publicidad en redes sociales en Cartagena](https://dtgrowthpartners.com/servicios/publicidad-redes-sociales-cartagena)
+- [Agencia de publicidad en Cartagena](https://dtgrowthpartners.com/servicios/agencia-publicidad-cartagena)
+- [Campañas publicitarias en Cartagena](https://dtgrowthpartners.com/servicios/campanas-publicitarias-cartagena)
 
 ## Casos de éxito
 
@@ -18,7 +39,8 @@ Datos clave: fundada por Dairo Traslaviña; equipo de estrategas, desarrolladore
 - [Escalamiento trimestral](https://dtgrowthpartners.com/casos-exito/escalamiento-trimestral): +92% en ventas, de $65.2M a $125.6M COP con ROAS 41x.
 - [Restaurante local](https://dtgrowthpartners.com/casos-exito/reconocimiento-local-restaurante): 440K personas alcanzadas con $407 USD de inversión.
 
-## Recursos
+## Otros
 
-- [Página principal](https://dtgrowthpartners.com/): resumen de servicios, casos, método de trabajo y contacto.
+- [Semillero DTGP](https://dtgrowthpartners.com/semillero): programa remunerado de talento, presencial en Cartagena.
+- [Página principal](https://dtgrowthpartners.com/): resumen de servicios, casos, método de trabajo, preguntas frecuentes y contacto.
 - [Sitemap](https://dtgrowthpartners.com/sitemap.xml): todas las páginas indexables del sitio.

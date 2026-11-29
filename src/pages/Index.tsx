@@ -12,34 +12,33 @@ import CTASection from "@/components/home/CTASection";
 import ContactFormSection from "@/components/home/ContactFormSection";
 import { FadeInView } from "@/components/animations";
 import CurtainReveal from "@/components/effects/CurtainReveal";
+import FaqSection, { faqSchema, type Faq } from "@/components/FaqSection";
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "MarketingAgency",
-  "name": "DT Growth Partners",
-  "url": "https://dtgrowthpartners.com",
-  "logo": "https://dtgrowthpartners.com/images/DT-GROWTH-LOGO.png",
-  "description": "Agencia de marketing digital en Cartagena especializada en Meta Ads, desarrollo web y automatizaciones.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Cartagena",
-    "addressRegion": "Bolívar",
-    "addressCountry": "CO"
+const homeFaqs: Faq[] = [
+  {
+    question: "¿Qué hace DT Growth Partners?",
+    answer: "Somos una agencia de crecimiento en Cartagena, Colombia. Hacemos publicidad en Meta Ads (Facebook, Instagram y WhatsApp), desarrollo web, chatbots con IA para WhatsApp e Instagram, automatizaciones y software de gestión hotelera (DT Hotels).",
   },
-  "areaServed": "Cartagena, Colombia",
-  "telephone": "+573007189383",
-  "email": "info@dtgrowthpartners.com",
-  "sameAs": [
-    "https://www.facebook.com/dairotraslav",
-    "https://www.instagram.com/dtgrowthpartners/",
-    "https://www.linkedin.com/company/dtgrowth"
-  ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "reviewCount": "6"
-  }
-};
+  {
+    question: "¿Dónde están ubicados y en qué horario atienden?",
+    answer: "Estamos en el Centro de Convenciones de Cartagena de Indias, tercer piso. Atendemos de lunes a viernes de 8:00 a.m. a 6:00 p.m., y por WhatsApp al +57 300 718 9383.",
+  },
+  {
+    question: "¿Qué resultados han logrado para sus clientes?",
+    answer: "Más de 5 millones de dólares en ventas generadas para clientes, más de 25 proyectos completados y un ROI promedio de 10x. Entre los casos publicados: un retail de bebidas que pasó de ROAS 1.3x a $29.2M COP en ventas, y un e-commerce que creció 92% en ventas en 6 meses.",
+  },
+  {
+    question: "¿Cuánto cuesta trabajar con DT Growth Partners?",
+    answer: "La gestión de Meta Ads tiene planes desde $2.000.000 COP al mes más el 10% de la inversión en anuncios. Desarrollo web, chatbots y automatizaciones se cotizan según el proyecto después de una sesión de diagnóstico.",
+  },
+  {
+    question: "¿Cómo empiezo?",
+    answer: "Agenda una sesión estratégica gratuita de 25 minutos, sin compromiso, por el formulario de contacto o escribiéndonos por WhatsApp al +57 300 718 9383.",
+  },
+];
+
+// La organización (MarketingAgency) va en el HTML pre-renderizado de todas
+// las páginas (scripts/prerender-meta.js); aquí solo el FAQ de la home.
 
 const Index = () => {
   return (
@@ -48,7 +47,7 @@ const Index = () => {
         title="Agencia de Marketing Digital en Cartagena | DT Growth Partners"
         description="Pauta digital, Meta Ads y desarrollo web en Cartagena. Escalamos tu negocio con estrategias basadas en datos. Agenda una consulta gratis."
         canonical="https://dtgrowthpartners.com/"
-        jsonLd={localBusinessSchema}
+        jsonLd={faqSchema(homeFaqs)}
       />
       <Navigation />
       <main>
@@ -69,6 +68,7 @@ const Index = () => {
         {/* Cortina estilo swipe-slider al entrar desde Equipo */}
         <CurtainReveal><TestimonialsSection /></CurtainReveal>
         <FadeInView><CTASection /></FadeInView>
+        <FaqSection faqs={homeFaqs} />
         <ContactFormSection />
       </main>
       <Footer />
