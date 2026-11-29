@@ -190,6 +190,9 @@ const translations = {
     "footer.company": "Company",
     "footer.contact": "Contact",
     "footer.copyright": "🚀 Latin roots, global reach.",
+    "footer.citiesLabel": "From Cartagena to Colombia and Spain",
+    "footer.hq": "HQ",
+    "footer.spain": "Spain",
   },
   es: {
     // Navigation
@@ -370,6 +373,9 @@ const translations = {
     "footer.company": "Empresa",
     "footer.contact": "Contacto",
     "footer.copyright": "🚀 Latin roots, global reach.",
+    "footer.citiesLabel": "Desde Cartagena para Colombia y España",
+    "footer.hq": "Sede",
+    "footer.spain": "España",
   },
 };
 

@@ -47,7 +47,14 @@ const ORG = {
     addressRegion: "Bolívar",
     addressCountry: "CO",
   },
-  areaServed: [{ "@type": "City", name: "Cartagena" }, { "@type": "Country", name: "Colombia" }],
+  // Sede en Cartagena; ciudades donde se atiende/busca presencia (igual al footer)
+  areaServed: [
+    { "@type": "City", name: "Cartagena", containedInPlace: { "@type": "Country", name: "Colombia" } },
+    { "@type": "City", name: "Barranquilla", containedInPlace: { "@type": "Country", name: "Colombia" } },
+    { "@type": "City", name: "Bogotá", containedInPlace: { "@type": "Country", name: "Colombia" } },
+    { "@type": "City", name: "Medellín", containedInPlace: { "@type": "Country", name: "Colombia" } },
+    { "@type": "City", name: "Madrid", containedInPlace: { "@type": "Country", name: "España" } },
+  ],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

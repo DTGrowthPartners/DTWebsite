@@ -152,6 +152,34 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Ciudades: sede en Cartagena + mercados donde se busca presencia.
+            Sin enlaces hasta que exista una página real por ciudad. */}
+        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col gap-4 md:flex-row md:items-center md:gap-10">
+          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 shrink-0">
+            {t("footer.citiesLabel")}
+          </span>
+          <ul className="flex flex-wrap items-center gap-x-5 md:gap-x-3 gap-y-2 font-heading text-lg md:text-xl tracking-[-0.01em]">
+            {[
+              { city: "Cartagena", hq: true },
+              { city: "Barranquilla" },
+              { city: "Bogotá" },
+              { city: "Medellín" },
+              { city: "Madrid", note: t("footer.spain") },
+            ].map((c, i) => (
+              <li key={c.city} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden className="hidden md:inline text-[#26BDF0]/60">·</span>}
+                <span className={c.hq ? "text-white" : "text-white/60"}>{c.city}</span>
+                {c.hq && (
+                  <span className="rounded-full border border-[#26BDF0]/40 bg-[#0F76D6]/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#26BDF0]">
+                    {t("footer.hq")}
+                  </span>
+                )}
+                {c.note && <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">{c.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Firma serif gigante, muy tenue — remate de página */}
         {/* Tamaño en unidades de contenedor (cqi): ocupa justo el ancho del
             footer en cualquier pantalla, sin quedar cortado. */}
