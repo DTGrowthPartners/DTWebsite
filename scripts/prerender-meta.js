@@ -35,8 +35,8 @@ const ORG = {
   email: "info@dtgrowthpartners.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Centro de Convenciones Cartagena de Indias, tercer piso",
-    addressLocality: "Cartagena",
+    streetAddress: "Centro de Convenciones, Cl. 24 #8A-344, Getsemaní",
+    addressLocality: "Cartagena de Indias",
     addressRegion: "Bolívar",
     addressCountry: "CO",
   },
@@ -48,7 +48,9 @@ const ORG = {
     closes: "18:00",
   },
   knowsAbout: ["Meta Ads", "Publicidad en Facebook e Instagram", "WhatsApp marketing", "Chatbots con IA", "Desarrollo web", "Automatizaciones", "Software de gestión hotelera"],
+  // Misma dirección y teléfono que el Perfil de Negocio de Google (NAP consistente)
   sameAs: [
+    "https://www.facebook.com/DTGrowthPartners",
     "https://www.instagram.com/dtgrowthpartners/",
     "https://www.linkedin.com/company/dtgrowth",
   ],
@@ -245,7 +247,7 @@ const HOME_BODY = `
       <h2>El método DT</h2>
       <p>Un sistema de 3 fases para generar crecimiento real y sostenible: entendemos tu negocio, diseñamos la estrategia y escalamos lo que funciona con optimización continua.</p>
       <h2>Contacto</h2>
-      <p>Cartagena de Indias Convention Center, Third Floor. Lunes a viernes de 8:00 a.m. a 6:00 p.m. Escríbenos a info@dtgrowthpartners.com o al WhatsApp +57 300 718 9383 para agendar una sesión estratégica gratuita de 25 minutos.</p>`;
+      <p>Centro de Convenciones, Cl. 24 #8A-344, Getsemaní, Cartagena de Indias. Lunes a viernes de 8:00 a.m. a 6:00 p.m. Escríbenos a info@dtgrowthpartners.com o al WhatsApp +57 300 718 9383 para agendar una sesión estratégica gratuita de 25 minutos.</p>`;
 
 const SITE_LINKS = `
       <h2>Casos de éxito</h2>

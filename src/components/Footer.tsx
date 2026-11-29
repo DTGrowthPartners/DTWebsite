@@ -132,7 +132,7 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="https://www.facebook.com/dairotraslav" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                <a href="https://www.facebook.com/DTGrowthPartners" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                   Facebook
                 </a>
               </li>

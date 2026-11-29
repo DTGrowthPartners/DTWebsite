@@ -21,7 +21,7 @@ const homeFaqs: Faq[] = [
   },
   {
     question: "¿Dónde están ubicados y en qué horario atienden?",
-    answer: "Estamos en el Centro de Convenciones de Cartagena de Indias, tercer piso. Atendemos de lunes a viernes de 8:00 a.m. a 6:00 p.m., y por WhatsApp al +57 300 718 9383.",
+    answer: "Estamos en el Centro de Convenciones de Cartagena (Cl. 24 #8A-344, Getsemaní). Atendemos de lunes a viernes de 8:00 a.m. a 6:00 p.m., y por WhatsApp al +57 300 718 9383.",
   },
   {
     question: "¿Qué resultados han logrado para sus clientes?",
