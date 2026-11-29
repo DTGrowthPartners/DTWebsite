@@ -62,6 +62,14 @@ const Footer = () => {
             <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40 space-y-1">
               <p>{t("footer.address")}</p>
               <p>{t("footer.hours")}</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=DT%20Growth%20Partners%2C%20Cl.%2024%20%238A-344%2C%20Getseman%C3%AD%2C%20Cartagena"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block pt-1 text-[#26BDF0]/80 hover:text-[#26BDF0] transition-colors"
+              >
+                {t("footer.directions")} ↗
+              </a>
             </div>
           </div>
 
@@ -93,6 +101,21 @@ const Footer = () => {
                   {t("nav.services.hotels")}
                 </Link>
               </li>
+            </ul>
+            {/* Páginas locales: enlazarlas desde todo el sitio les da fuerza en Google */}
+            <h4 className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 mt-8 mb-4">{t("footer.inCartagena")}</h4>
+            <ul className="space-y-2 text-[13px] text-white/55 font-body font-light">
+              {[
+                ["/servicios/agencia-marketing-digital-cartagena", "Agencia de marketing digital"],
+                ["/servicios/meta-ads-cartagena", "Meta Ads"],
+                ["/servicios/instagram-ads-cartagena", "Instagram Ads"],
+                ["/servicios/whatsapp-marketing-cartagena", "WhatsApp marketing"],
+                ["/servicios/pauta-digital-cartagena", "Pauta digital"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link to={href} className="hover:text-white transition-colors">{label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -129,6 +152,11 @@ const Footer = () => {
             <h4 className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 mb-5">{t("footer.contact")}</h4>
             <ul className="space-y-2.5 text-sm text-white/70 font-body font-light">
               <li>
+                <a href="https://wa.me/573007189383" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  WhatsApp +57 300 718 9383
+                </a>
+              </li>
+              <li>
                 <a href="https://www.linkedin.com/company/dtgrowth" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
                   LinkedIn
                 </a>
@@ -152,7 +180,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Ciudades: sede en Cartagena + mercados donde se busca presencia.
+        {/* Ciudades: sede en Cartagena + mercados que se atienden.
             Sin enlaces hasta que exista una página real por ciudad. */}
         <div className="mt-14 pt-10 border-t border-white/10 flex flex-col items-center gap-4 text-center">
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 shrink-0">
@@ -191,6 +219,9 @@ const Footer = () => {
 
         <div className="mt-8 pt-8 border-t border-white/10 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
           <p>© {new Date().getFullYear()} DT Growth Partners. {t("footer.copyright")}</p>
+          <p className="mt-3">
+            <Link to="/politica-de-privacidad" className="hover:text-white transition-colors">{t("footer.privacy")}</Link>
+          </p>
         </div>
         {!presentationMode && (
           /* Wrapper posiciona: .liquid-glass fuerza position:relative y pisaría el fixed */

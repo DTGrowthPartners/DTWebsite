@@ -168,6 +168,11 @@ const routes = [
     h1: "Semillero DTGP — Aprende haciendo en proyectos reales",
   },
   {
+    path: "/politica-de-privacidad",
+    title: "Política de Privacidad y Tratamiento de Datos | DT Growth Partners",
+    description: "Cómo DT Growth Partners recolecta, usa y protege tus datos personales según la Ley 1581 de 2012 de Colombia y el RGPD. Tus derechos y cómo ejercerlos.",
+  },
+  {
     path: "/casos-exito/retail-bebidas",
     title: "Caso de Éxito: Retail de Bebidas — De ROAS 1.3x a $29.2M en ventas | DT Growth Partners",
     description: "Cómo transformamos las campañas de Meta Ads de un retail de bebidas en Cartagena, logrando $29.2M COP en ventas y un ROAS de 31x.",

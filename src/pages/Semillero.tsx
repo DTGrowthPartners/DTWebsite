@@ -48,6 +48,7 @@ interface SemilleroFormData {
   portfolioOrProject: string;
   socialLink: string;
   confirmedTerms: boolean;
+  acceptedPrivacy: boolean;
   cvFileName: string;
   cvBase64: string;
 }
@@ -65,6 +66,7 @@ const INITIAL_FORM: SemilleroFormData = {
   portfolioOrProject: "",
   socialLink: "",
   confirmedTerms: false,
+  acceptedPrivacy: false,
   cvFileName: "",
   cvBase64: "",
 };
@@ -279,6 +281,10 @@ export default function Semillero() {
     }
     if (!formData.confirmedTerms) {
       setErrorMessage("Debes confirmar los requisitos de presencialidad y horario.");
+      return;
+    }
+    if (!formData.acceptedPrivacy) {
+      setErrorMessage("Debes autorizar el tratamiento de tus datos personales para postularte.");
       return;
     }
 
@@ -1046,6 +1052,24 @@ export default function Semillero() {
                           <strong className="text-white">lunes a viernes</strong> en el turno
                           elegido al espacio de cowork en el{" "}
                           <strong className="text-white">Centro de Convenciones</strong>.
+                        </span>
+                      </label>
+                      <label className="mt-3 flex items-start gap-2.5 cursor-pointer select-none">
+                        <input
+                          required
+                          type="checkbox"
+                          name="acceptedPrivacy"
+                          checked={formData.acceptedPrivacy}
+                          onChange={handleChange}
+                          className="mt-1 h-4 w-4 rounded border-white/20 bg-black/40 text-[#0F76D6] focus:ring-[#26BDF0]"
+                        />
+                        <span className="text-[11px] text-white/70 leading-relaxed font-light">
+                          Autorizo a DT Growth Partners a tratar mis datos personales y mi hoja de vida para evaluar mi
+                          postulación, según la{" "}
+                          <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="text-[#26BDF0] hover:underline">
+                            política de privacidad y tratamiento de datos
+                          </a>
+                          .
                         </span>
                       </label>
                     </div>

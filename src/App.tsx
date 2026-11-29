@@ -19,6 +19,7 @@ const CaseStudyEscalamientoTrimestral = lazy(() => import("./pages/CaseStudyEsca
 const CaseStudyRestaurante = lazy(() => import("./pages/CaseStudyRestaurante"));
 const Semillero = lazy(() => import("./pages/Semillero"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const PoliticaPrivacidad = lazy(() => import("./pages/PoliticaPrivacidad"));
 
 // SEO Service Pages (lazy loaded)
 const PublicidadDigitalCartagena = lazy(() => import("./pages/servicios/PublicidadDigitalCartagena"));
@@ -108,6 +109,7 @@ const App = () => (
                 <Route path="/servicios/campanas-publicitarias-cartagena" element={<CampanasPublicitariasCartagena />} />
                 <Route path="/servicios/whatsapp-marketing-cartagena" element={<WhatsAppMarketingCartagena />} />
                 {/* Programa de Práctica y Talento Semillero DTGP */}
+                <Route path="/politica-de-privacidad" element={<PoliticaPrivacidad />} />
                 <Route path="/semillero" element={<Semillero />} />
                 <Route path="/trabaja-con-nosotros" element={<Semillero />} />
                 <Route path="/trabajaconnosotros" element={<Semillero />} />

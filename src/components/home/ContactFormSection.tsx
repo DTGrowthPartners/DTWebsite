@@ -52,6 +52,8 @@ const ContactFormSection = () => {
   });
   const [status, setStatus] = useState<FormStatus>("idle");
   const [recaptchaToken, setRecaptchaToken] = useState<string>("");
+  // Autorización de tratamiento de datos (Ley 1581 de 2012)
+  const [privacyOk, setPrivacyOk] = useState(false);
   const [recaptchaError, setRecaptchaError] = useState<string>("");
   const recaptchaRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<number | null>(null);
@@ -167,6 +169,11 @@ const ContactFormSection = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!privacyOk) {
+      alert(t("contact.privacyError"));
+      return;
+    }
 
     // Validar que el usuario haya completado el reCAPTCHA
     if (!recaptchaToken) {
@@ -366,8 +373,29 @@ const ContactFormSection = () => {
             </div>
           </div>
 
+          {/* Autorización de tratamiento de datos */}
+          <div className="cf-field mt-8">
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                required
+                type="checkbox"
+                name="privacy"
+                checked={privacyOk}
+                onChange={(e) => setPrivacyOk(e.target.checked)}
+                className="mt-1 h-4 w-4 shrink-0 rounded border-white/20 bg-black/40 accent-[#0F76D6]"
+              />
+              <span className="text-xs text-white/65 leading-relaxed font-body font-light">
+                {t("contact.privacyPre")}{" "}
+                <a href="/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="text-[#26BDF0] underline-offset-2 hover:underline">
+                  {t("contact.privacyLink")}
+                </a>
+                .
+              </span>
+            </label>
+          </div>
+
           {/* reCAPTCHA */}
-          <div className="cf-field mt-9">
+          <div className="cf-field mt-6">
             <div ref={recaptchaRef}></div>
             {recaptchaError && <p className="mt-2 text-sm text-red-400">{recaptchaError}</p>}
           </div>

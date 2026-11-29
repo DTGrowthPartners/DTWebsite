@@ -193,6 +193,12 @@ const translations = {
     "footer.citiesLabel": "We serve",
     "footer.hq": "HQ",
     "footer.spain": "Spain",
+    "footer.directions": "Get directions",
+    "footer.inCartagena": "In Cartagena",
+    "footer.privacy": "Privacy and data policy",
+    "contact.privacyPre": "I authorize DT Growth Partners to process my personal data to answer my request, according to the",
+    "contact.privacyLink": "privacy and data policy",
+    "contact.privacyError": "Please authorize the processing of your personal data to continue.",
   },
   es: {
     // Navigation
@@ -376,6 +382,12 @@ const translations = {
     "footer.citiesLabel": "Atendemos en",
     "footer.hq": "Sede",
     "footer.spain": "España",
+    "footer.directions": "Cómo llegar",
+    "footer.inCartagena": "En Cartagena",
+    "footer.privacy": "Política de privacidad y tratamiento de datos",
+    "contact.privacyPre": "Autorizo a DT Growth Partners a tratar mis datos personales para atender mi solicitud, según la",
+    "contact.privacyLink": "política de privacidad y tratamiento de datos",
+    "contact.privacyError": "Para continuar, autoriza el tratamiento de tus datos personales.",
   },
 };
 
