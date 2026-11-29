@@ -33,7 +33,7 @@ import {
   Upload,
 } from "lucide-react";
 import { scrollToTarget } from "@/lib/smooth-scroll";
-import logo from "@/assets/DT-GROWTH-LOGO.png";
+import logo from "@/assets/dtgp-logo.png";
 
 interface SemilleroFormData {
   fullName: string;

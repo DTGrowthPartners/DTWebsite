@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import logo from "@/assets/DT-GROWTH-LOGO.png";
+import logo from "@/assets/dtgp-logo.png";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, TrendingUp, Code, Zap, Bot, ArrowUpRight, Hotel } from "lucide-react";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
@@ -144,7 +144,7 @@ const Navigation = () => {
       <div className="max-w-[1600px] mx-auto">
         <div className="relative z-10 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center shrink-0">
-            <img src={logo} alt="DT Growth" width={110} />
+            <img src={logo} alt="DTGP — DT Growth Partners" className="h-8 md:h-9 w-auto" />
           </Link>
 
           {/* Desktop Navigation — pill de cristal (overflow visible para que

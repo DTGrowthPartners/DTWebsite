@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useLanguage } from "@/context/LanguageContext";
-import logo from "@/assets/DT-GROWTH-LOGO.png";
+// En el footer va el logo con el nombre completo: mantiene el reconocimiento
+// de "DT Growth Partners" mientras se posiciona DTGP.
+import logo from "@/assets/dtgp-logo-nombre.png";
 
 const Footer = () => {
   const { t } = useLanguage();
@@ -52,7 +54,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div className="space-y-4">
             <Link to="/" className="inline-flex py-2" id="logito">
-              <img src={logo} alt="DT Growth" width={150} />
+              <img src={logo} alt="DTGP — DT Growth Partners" width={170} />
             </Link>
             <p className="text-sm text-white/70 font-body font-light leading-relaxed">
               {t("footer.description")}
