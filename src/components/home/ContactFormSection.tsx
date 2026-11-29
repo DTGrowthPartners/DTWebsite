@@ -127,14 +127,29 @@ const ContactFormSection = () => {
       }
     };
 
-    // Esperar a que grecaptcha esté listo
-    if (window.grecaptcha && window.grecaptcha.ready) {
-      window.grecaptcha.ready(loadRecaptcha);
-    } else {
-      // Si grecaptcha no está disponible, intentar cargar después de un delay
-      const timer = setTimeout(loadRecaptcha, 1000);
-      return () => clearTimeout(timer);
-    }
+    // Carga diferida: el script de Google (~0,5 MB) solo se pide cuando el
+    // formulario está cerca de verse, no en cada página al abrir la web.
+    const ready = () => window.grecaptcha?.ready(loadRecaptcha);
+    const inject = () => {
+      if (window.grecaptcha?.render) return ready();
+      if (!document.getElementById("recaptcha-api")) {
+        (window as any).__onRecaptchaLoad = () => (window as any).__recaptchaCbs?.forEach((f: () => void) => f());
+        const s = document.createElement("script");
+        s.id = "recaptcha-api";
+        s.src = "https://www.google.com/recaptcha/api.js?onload=__onRecaptchaLoad&render=explicit&hl=es";
+        s.async = true;
+        document.head.appendChild(s);
+      }
+      ((window as any).__recaptchaCbs ||= []).push(ready);
+    };
+
+    const el = recaptchaRef.current;
+    if (!el || !("IntersectionObserver" in window)) { inject(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); inject(); }
+    }, { rootMargin: "800px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
   }, [RECAPTCHA_SITE_KEY]);
 
   const handleChange = (
