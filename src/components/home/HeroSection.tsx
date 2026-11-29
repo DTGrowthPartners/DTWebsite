@@ -28,7 +28,7 @@ const HeroSection = () => {
   const wordEnter = (i: number) => ({
     initial: reduced ? undefined : { filter: "blur(10px)", opacity: 0, y: 40 },
     animate: { filter: "blur(0px)", opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay: 0.5 + i * 0.09, ease: [0.16, 1, 0.3, 1] as const },
+    transition: { duration: 0.6, delay: 0.15 + i * 0.06, ease: [0.16, 1, 0.3, 1] as const },
   });
 
   const stats = [

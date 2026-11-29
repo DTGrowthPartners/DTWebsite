@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Video de fondo con crossfade por requestAnimationFrame (sin transiciones CSS).
@@ -78,14 +78,39 @@ const FadingVideo = ({ src, className = "", style }: Props) => {
     };
   }, [src]);
 
+  // Carga diferida: el video solo se descarga cuando está por verse, y se
+  // pausa fuera de pantalla. Con "ahorro de datos" o movimiento reducido no
+  // se carga (queda el fondo de color de la sección).
+  const [load, setLoad] = useState(false);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) { setLoad(true); return; }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setLoad(true);
+          if (video.readyState >= 2) video.play().catch(() => {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <video
       ref={videoRef}
-      src={src}
+      src={load ? src : undefined}
       autoPlay
       muted
       playsInline
-      preload="auto"
+      preload={load ? "auto" : "none"}
       className={className}
       style={{ opacity: 0, ...style }}
     />
