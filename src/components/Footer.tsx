@@ -154,11 +154,11 @@ const Footer = () => {
 
         {/* Ciudades: sede en Cartagena + mercados donde se busca presencia.
             Sin enlaces hasta que exista una página real por ciudad. */}
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col gap-4 md:flex-row md:items-center md:gap-10">
+        <div className="mt-14 pt-10 border-t border-white/10 flex flex-col items-center gap-4 text-center">
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 shrink-0">
             {t("footer.citiesLabel")}
           </span>
-          <ul className="flex flex-wrap items-center gap-x-5 md:gap-x-3 gap-y-2 font-heading text-lg md:text-xl tracking-[-0.01em]">
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 md:gap-x-3 gap-y-2 font-heading text-lg md:text-xl tracking-[-0.01em]">
             {[
               { city: "Cartagena", hq: true },
               { city: "Barranquilla" },
