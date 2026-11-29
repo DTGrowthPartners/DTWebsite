@@ -4,7 +4,7 @@
   "description": "Consultora de crecimiento orientada a performance, desarrollo web y automatizaciones.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#121212",
+  "background_color": "#040A1C",
   "theme_color": "#027FFF",
   "icons": [
     {
