@@ -153,11 +153,12 @@ const Footer = () => {
         </div>
 
         {/* Firma serif gigante, muy tenue — remate de página */}
-        <div
-          aria-hidden
-          className="mt-16 font-heading text-white/[0.06] text-[16vw] md:text-[10vw] leading-none select-none whitespace-nowrap overflow-hidden"
-        >
-          DT Growth Partners
+        {/* Tamaño en unidades de contenedor (cqi): ocupa justo el ancho del
+            footer en cualquier pantalla, sin quedar cortado. */}
+        <div aria-hidden className="mt-16 [container-type:inline-size] select-none">
+          <div className="font-heading text-white/[0.06] text-[11cqi] leading-none whitespace-nowrap">
+            DT Growth Partners
+          </div>
         </div>
 
         <div className="mt-8 pt-8 border-t border-white/10 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">

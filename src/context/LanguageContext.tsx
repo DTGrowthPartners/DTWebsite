@@ -184,12 +184,12 @@ const translations = {
     "contact.recaptchaError": "Please complete the reCAPTCHA to continue.",
 
     // Footer
-    "footer.description": "We are a consulting company focused on helping businesses grow and scale through smart marketing, digital optimization and powerful sales channels.",
-    "footer.address": "Cartagena de Indias Convention Center, third floor.",
+    "footer.description": "Growth agency in Cartagena, Colombia: Meta Ads, web development, AI chatbots and automations to scale brands with measurable results.",
+    "footer.address": "Convention Center, Cl. 24 #8A-344, Getsemaní, Cartagena de Indias, Colombia.",
     "footer.hours": "Monday - Friday: 8:00 am - 6:00 pm",
     "footer.company": "Company",
     "footer.contact": "Contact",
-    "footer.copyright": "🚀  Latin roots, global reach.",
+    "footer.copyright": "🚀 Latin roots, global reach.",
   },
   es: {
     // Navigation
@@ -364,12 +364,12 @@ const translations = {
     "contact.recaptchaError": "Por favor, completa el reCAPTCHA para continuar.",
 
     // Footer
-    "footer.description": "Somos una empresa de consultoría enfocada en ayudar a las empresas a crecer y escalar a través de marketing inteligente, optimización digital y canales de ventas poderosos.",
-    "footer.address": "Cartagena de Indias Convention Center, third floor.",
+    "footer.description": "Agencia de crecimiento en Cartagena, Colombia: Meta Ads, desarrollo web, chatbots con IA y automatizaciones para escalar marcas con resultados medibles.",
+    "footer.address": "Centro de Convenciones, Cl. 24 #8A-344, Getsemaní, Cartagena de Indias.",
     "footer.hours": "Lunes - Viernes: 8:00 am - 6:00 pm",
     "footer.company": "Empresa",
     "footer.contact": "Contacto",
-    "footer.copyright": "🚀 Latin roots , global reach.",
+    "footer.copyright": "🚀 Latin roots, global reach.",
   },
 };
 
