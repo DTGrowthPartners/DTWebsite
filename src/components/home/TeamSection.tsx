@@ -4,10 +4,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import RotatingWord from "@/components/effects/RotatingWord";
 import Aurora from "@/components/effects/Aurora";
 import AnimatedCounter from "@/components/animations/AnimatedCounter";
-import Tilt from "@/components/effects/Tilt";
-import dairoImg from "@/assets/equipo/dairo.png";
-import edgardoImg from "@/assets/equipo/edgardo.png";
-import stivenImg from "@/assets/equipo/stiven.png";
 
 /**
  * Órbita de agentes IA: dos anillos girando en sentidos opuestos con 6 nodos
@@ -29,7 +25,7 @@ const AGENT_SLOTS: Array<[number, number]> = [
 const ORBIT_RADII = [145, 240];
 const ORBIT_DURATIONS = ["70s", "70s"];
 
-const AgentsOrbit = ({ names, humans }: { names: string[]; humans: { img: string; name: string }[] }) => {
+const AgentsOrbit = ({ names }: { names: string[] }) => {
   const { t } = useLanguage();
   return (
     <div className="relative h-[400px] sm:h-[560px] w-full max-w-full overflow-visible">
@@ -103,18 +99,6 @@ const AgentsOrbit = ({ names, humans }: { names: string[]; humans: { img: string
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="liquid-glass-strong rounded-full w-36 h-36 flex flex-col items-center justify-center text-center"
         >
-          {/* Núcleo humano: los agentes orbitan alrededor del equipo */}
-          <div className="flex -space-x-2.5">
-            {humans.map((h) => (
-              <img
-                key={h.name}
-                src={h.img}
-                alt={h.name}
-                className="w-9 h-9 rounded-full object-cover border-2 border-[#0a0918]"
-                loading="lazy"
-              />
-            ))}
-          </div>
           <div className="mt-1.5 font-heading font-medium text-white text-2xl leading-none flex items-baseline justify-center gap-0.5">
             +<AnimatedCounter value={6} duration={1.4} />
           </div>
@@ -131,13 +115,6 @@ const AgentsOrbit = ({ names, humans }: { names: string[]; humans: { img: string
 
 const TeamSection = () => {
   const { t } = useLanguage();
-
-  // Dairo al centro: en móvil el abanico lo pone al frente; en desktop queda protagonista.
-  const team = [
-    { name: "Edgardo Meza", role: "Desarrollador Web", image: edgardoImg },
-    { name: "Dairo Traslaviña", role: "Fundador & CEO", image: dairoImg },
-    { name: "Stiven Antequera", role: "Desarrollo & Tecnología", image: stivenImg },
-  ];
 
   // Contadores animados: cuentan hacia arriba cuando la fila entra en viewport
   const stats = [
@@ -156,6 +133,8 @@ const TeamSection = () => {
       />
 
       <div className="relative z-10 max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
         <span className="text-sm font-body text-white/80">{`// ${t("team.label")}`}</span>
         <h2 className="mt-6 font-heading font-normal text-white text-5xl md:text-6xl lg:text-[5.5rem] leading-[0.9] tracking-[-0.024em] max-w-4xl">
           {t("team.title")} <RotatingWord words={t("team.rotating").split("|")} interval={3200} className="font-semibold" />
@@ -164,56 +143,8 @@ const TeamSection = () => {
           {t("team.subtitle")}
         </p>
 
-        {/* Un solo bloque: humanos (izquierda) + agentes IA orbitando (derecha).
-            El núcleo de la órbita son las caras del equipo: un solo equipo. */}
-        <div className="mt-14 grid gap-4 lg:grid-cols-2 lg:items-center">
-        <div>
-        {/* Móvil: abanico de cartas (superpuestas y rotadas). Desktop: grilla de 3. */}
-        <div className="mt-2 flex items-end justify-center sm:grid sm:grid-cols-3 sm:gap-5 sm:items-stretch">
-          {team.map((member, i) => (
-            <div
-              key={member.name}
-              className={`sm:w-auto sm:max-w-none ${
-                i === 0
-                  ? "w-[30vw] max-w-[120px] -rotate-[8deg] translate-y-4 -mr-10 z-0"
-                  : i === 2
-                    ? "w-[30vw] max-w-[120px] rotate-[8deg] translate-y-4 -ml-10 z-0"
-                    : "w-[38vw] max-w-[150px] z-10"
-              } sm:rotate-0 sm:translate-y-0 sm:mx-0 sm:z-auto`}
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {/* Tilt 3D + glare (transitions.dev #19) en lugar del hover de framer */}
-                <Tilt cardClassName="!rounded-[1rem] sm:!rounded-[1.25rem]">
-                  <div className="group liquid-glass rounded-[1rem] sm:rounded-[1.25rem] p-2.5 sm:p-5 flex flex-col items-center text-center cursor-default bg-[#0a0918]/80">
-                    <div className="w-full aspect-square rounded-[0.7rem] sm:rounded-[0.9rem] overflow-hidden">
-                      <img
-                        src={member.image}
-                        alt={`${member.name} — ${member.role}`}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
-                        loading="lazy"
-                      />
-                    </div>
-                    <h3 className="mt-2.5 sm:mt-5 font-heading text-white text-xs sm:text-2xl md:text-3xl tracking-[-0.02em] leading-tight sm:leading-none">
-                      {member.name}
-                    </h3>
-                    <p className="mt-1 sm:mt-2 text-[9px] sm:text-xs text-white/70 font-body font-light leading-tight">
-                      {member.role}
-                    </p>
-                    <span className="hidden sm:block mt-3 h-px w-0 group-hover:w-16 transition-all duration-500 bg-gradient-to-r from-[#0F76D6] to-[#26BDF0]" />
-                  </div>
-                </Tilt>
-              </motion.div>
-            </div>
-          ))}
-        </div>
-
         {/* Lectura de datos — contadores que cuentan al entrar en viewport */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-wrap gap-x-14 gap-y-8">
+        <div className="mt-14 pt-8 border-t border-white/10 flex flex-wrap gap-x-14 gap-y-8">
           {stats.map((stat) => (
             <div key={stat.labelKey}>
               <div className="font-heading font-medium text-white text-4xl md:text-5xl tracking-[-0.02em] leading-none">
@@ -230,10 +161,7 @@ const TeamSection = () => {
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 text-center">
             {t("team.agentsTitle")} <span className="text-[#26BDF0]">{t("team.agentsHighlight")}</span>
           </span>
-          <AgentsOrbit
-            names={t("team.agents").split("|")}
-            humans={team.map((m) => ({ img: m.image, name: m.name }))}
-          />
+          <AgentsOrbit names={t("team.agents").split("|")} />
           <p className="mt-6 text-xs md:text-sm text-white/60 font-body font-light max-w-sm text-center">
             {t("team.agentsSubtitle")}
           </p>
