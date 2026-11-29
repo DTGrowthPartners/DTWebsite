@@ -27,7 +27,14 @@ const ORG = {
   name: "DT Growth Partners",
   alternateName: ["DTGP", "DT Growth"],
   url: `${BASE_URL}/`,
-  logo: `${BASE_URL}/images/DT-GROWTH-LOGO.png`,
+  // Logo cuadrado y sólido (visible en fondo claro y oscuro), igual a la foto
+  // de perfil de Facebook: es el que usan Google y los asistentes de IA.
+  logo: {
+    "@type": "ImageObject",
+    url: `${BASE_URL}/images/logo-dtgp-512.png`,
+    width: 512,
+    height: 512,
+  },
   image: `${BASE_URL}/og-image.jpg`,
   description: "Agencia de marketing digital y crecimiento en Cartagena, Colombia: Meta Ads, desarrollo web, chatbots con IA para WhatsApp, automatizaciones y software hotelero.",
   founder: { "@type": "Person", name: "Dairo Traslaviña" },
