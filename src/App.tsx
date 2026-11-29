@@ -32,6 +32,7 @@ const PublicidadRedesSocialesCartagena = lazy(() => import("./pages/servicios/Pu
 const AgenciaMarketingDigitalCartagena = lazy(() => import("./pages/servicios/AgenciaMarketingDigitalCartagena"));
 const CampanasPublicitariasCartagena = lazy(() => import("./pages/servicios/CampanasPublicitariasCartagena"));
 const WhatsAppMarketingCartagena = lazy(() => import("./pages/servicios/WhatsAppMarketingCartagena"));
+const AgenciaMarketingDigitalBarranquilla = lazy(() => import("./pages/servicios/AgenciaMarketingDigitalBarranquilla"));
 
 const queryClient = new QueryClient();
 
@@ -109,6 +110,7 @@ const App = () => (
                 <Route path="/servicios/campanas-publicitarias-cartagena" element={<CampanasPublicitariasCartagena />} />
                 <Route path="/servicios/whatsapp-marketing-cartagena" element={<WhatsAppMarketingCartagena />} />
                 {/* Programa de Práctica y Talento Semillero DTGP */}
+                <Route path="/servicios/agencia-marketing-digital-barranquilla" element={<AgenciaMarketingDigitalBarranquilla />} />
                 <Route path="/politica-de-privacidad" element={<PoliticaPrivacidad />} />
                 <Route path="/semillero" element={<Semillero />} />
                 <Route path="/trabaja-con-nosotros" element={<Semillero />} />

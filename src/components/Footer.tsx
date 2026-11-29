@@ -181,7 +181,7 @@ const Footer = () => {
         </div>
 
         {/* Ciudades: sede en Cartagena + mercados que se atienden.
-            Sin enlaces hasta que exista una página real por ciudad. */}
+            Cada ciudad se enlaza cuando tiene su página real. */}
         <div className="mt-14 pt-10 border-t border-white/10 flex flex-col items-center gap-4 text-center">
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 shrink-0">
             {t("footer.citiesLabel")}
@@ -189,14 +189,20 @@ const Footer = () => {
           <ul className="flex flex-wrap items-center justify-center gap-x-5 md:gap-x-3 gap-y-2 font-heading text-lg md:text-xl tracking-[-0.01em]">
             {[
               { city: "Cartagena", hq: true },
-              { city: "Barranquilla" },
+              { city: "Barranquilla", href: "/servicios/agencia-marketing-digital-barranquilla" },
               { city: "Bogotá" },
               { city: "Medellín" },
               { city: "Madrid", note: t("footer.spain") },
             ].map((c, i) => (
               <li key={c.city} className="flex items-center gap-3">
                 {i > 0 && <span aria-hidden className="hidden md:inline text-[#26BDF0]/60">·</span>}
-                <span className={c.hq ? "text-white" : "text-white/60"}>{c.city}</span>
+                {"href" in c && c.href ? (
+                  <Link to={c.href} className="text-white/60 underline decoration-white/20 underline-offset-[6px] hover:text-white hover:decoration-[#26BDF0] transition-colors">
+                    {c.city}
+                  </Link>
+                ) : (
+                  <span className={c.hq ? "text-white" : "text-white/60"}>{c.city}</span>
+                )}
                 {c.hq && (
                   <span className="rounded-full border border-[#26BDF0]/40 bg-[#0F76D6]/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#26BDF0]">
                     {t("footer.hq")}

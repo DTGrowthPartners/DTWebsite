@@ -169,6 +169,11 @@ const routes = [
     h1: "Semillero DTGP — Aprende haciendo en proyectos reales",
   },
   {
+    path: "/servicios/agencia-marketing-digital-barranquilla",
+    title: "Agencia de Marketing Digital en Barranquilla | DT Growth Partners",
+    description: "Meta Ads, campañas a WhatsApp, chatbots con IA y desarrollo web para empresas de Barranquilla. Diagnóstico gratis, reuniones virtuales y visitas desde nuestra sede en Cartagena.",
+  },
+  {
     path: "/politica-de-privacidad",
     title: "Política de Privacidad y Tratamiento de Datos | DT Growth Partners",
     description: "Cómo DT Growth Partners recolecta, usa y protege tus datos personales según la Ley 1581 de 2012 de Colombia y el RGPD. Tus derechos y cómo ejercerlos.",
