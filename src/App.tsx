@@ -9,16 +9,16 @@ import SmoothScroll, { scrollToTarget } from "./lib/smooth-scroll";
 import { initConversionTracking } from "./lib/analytics";
 import { useEffect, lazy, Suspense } from "react";
 import Index from "./pages/Index";
-import MetaAds from "./pages/MetaAds";
-import DesarrolloWeb from "./pages/DesarrolloWeb";
-import SistemasAutomatizaciones from "./pages/SistemasAutomatizaciones";
-import ChatbotsIA from "./pages/ChatbotsIA";
-import SistemaHoteles from "./pages/SistemaHoteles";
-import CaseStudyRetailLicores from "./pages/CaseStudyRetailLicores";
-import CaseStudyEscalamientoTrimestral from "./pages/CaseStudyEscalamientoTrimestral";
-import CaseStudyRestaurante from "./pages/CaseStudyRestaurante";
-import Semillero from "./pages/Semillero";
-import NotFound from "./pages/NotFound";
+const MetaAds = lazy(() => import("./pages/MetaAds"));
+const DesarrolloWeb = lazy(() => import("./pages/DesarrolloWeb"));
+const SistemasAutomatizaciones = lazy(() => import("./pages/SistemasAutomatizaciones"));
+const ChatbotsIA = lazy(() => import("./pages/ChatbotsIA"));
+const SistemaHoteles = lazy(() => import("./pages/SistemaHoteles"));
+const CaseStudyRetailLicores = lazy(() => import("./pages/CaseStudyRetailLicores"));
+const CaseStudyEscalamientoTrimestral = lazy(() => import("./pages/CaseStudyEscalamientoTrimestral"));
+const CaseStudyRestaurante = lazy(() => import("./pages/CaseStudyRestaurante"));
+const Semillero = lazy(() => import("./pages/Semillero"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // SEO Service Pages (lazy loaded)
 const PublicidadDigitalCartagena = lazy(() => import("./pages/servicios/PublicidadDigitalCartagena"));
