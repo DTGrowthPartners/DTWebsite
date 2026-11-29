@@ -218,7 +218,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-8 pt-8 border-t border-white/10 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
-          <p>© {new Date().getFullYear()} DT Growth Partners. {t("footer.copyright")}</p>
+          <p>© {new Date().getFullYear()} DT Growth Partners · NIT 1143397563. {t("footer.copyright")}</p>
           <p className="mt-3">
             <Link to="/politica-de-privacidad" className="hover:text-white transition-colors">{t("footer.privacy")}</Link>
           </p>

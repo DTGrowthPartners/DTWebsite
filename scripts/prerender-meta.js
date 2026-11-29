@@ -38,6 +38,7 @@ const ORG = {
   image: `${BASE_URL}/og-image.jpg`,
   description: "Agencia de marketing digital y crecimiento en Cartagena, Colombia: Meta Ads, desarrollo web, chatbots con IA para WhatsApp, automatizaciones y software hotelero.",
   founder: { "@type": "Person", name: "Dairo Traslaviña" },
+  taxID: "1143397563",
   telephone: "+573007189383",
   email: "info@dtgrowthpartners.com",
   address: {

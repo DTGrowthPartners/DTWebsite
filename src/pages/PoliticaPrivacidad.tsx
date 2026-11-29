@@ -10,6 +10,7 @@ import SEO from "@/components/SEO";
  * contacto -> CRM DT-OS; formulario del Semillero -> Google Sheets;
  * GA4, Google Tag Manager, Meta Pixel y reCAPTCHA.
  * BORRADOR: debe revisarlo un abogado antes de darlo por definitivo.
+ * NIT confirmado por el usuario el 29-nov-2026.
  */
 
 const UPDATED = "29 de noviembre de 2026";
@@ -44,7 +45,7 @@ const PoliticaPrivacidad = () => (
 
       <Section title="1. Responsable del tratamiento">
         <p>
-          <strong className="text-white">DT Growth Partners</strong> («DTGP», «nosotros»), con domicilio en el Centro de
+          <strong className="text-white">DT Growth Partners</strong> («DTGP», «nosotros»), identificado con NIT 1143397563, con domicilio en el Centro de
           Convenciones, Cl. 24 #8A-344, Getsemaní, Cartagena de Indias, Bolívar, Colombia.
         </p>
         <Ul
