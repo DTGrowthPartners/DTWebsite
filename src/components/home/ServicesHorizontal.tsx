@@ -7,9 +7,12 @@ import { getLenis } from "@/lib/smooth-scroll";
 import { ArrowUpRight, ArrowRight, TrendingUp, Code, Zap, MessageCircle, Heart, Send, MoreHorizontal, Bot, FileText, Slack, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { siGmail, siWhatsapp, siShopify, siHubspot } from "simple-icons";
-import adLocal from "@/assets/ads/ad-local.webp";
-import adInsta from "@/assets/ads/ad-insta.webp";
-import adCartagena from "@/assets/ads/ad-cartagena.webp";
+// Anuncios reales publicados en Meta (DTGP y clientes). Para rotarlos, cambiar
+// la imagen y el texto de cada preview; sacar las imágenes del Administrador
+// de anuncios (o del conector de Meta Ads) y dejarlas en ~480 px de ancho.
+import adTatiRamos from "@/assets/ads/ad-tatiramos-ramo-grado.webp";
+import adDtgp from "@/assets/ads/ad-dtgp-cartagena.webp";
+import adEquilibrio from "@/assets/ads/ad-equilibrio-story.webp";
 import { useLanguage } from "@/context/LanguageContext";
 import FadingVideo from "@/components/effects/FadingVideo";
 import RotatingWord from "@/components/effects/RotatingWord";
@@ -65,12 +68,7 @@ export const InstagramAdPreview = () => (
       <MoreHorizontal className="ml-auto h-3 w-3 text-neutral-500" />
     </div>
     <div className="relative flex-1 min-h-0 overflow-hidden">
-      <img src={adInsta} alt="" className="absolute inset-0 h-full w-full object-cover scale-[1.5]" />
-      <div className="absolute inset-x-0 bottom-0 p-1.5">
-        <span className="text-[7.5px] font-medium text-white leading-tight block">
-          Escala tu negocio con datos
-        </span>
-      </div>
+      <img src={adDtgp} alt="Anuncio real de DT Growth Partners en Instagram" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
     </div>
     <div className="flex items-center justify-between bg-[#0F76D6] px-2.5 py-1.5">
       <span className="text-[8px] font-medium text-white">Enviar mensaje</span>
@@ -82,7 +80,9 @@ export const InstagramAdPreview = () => (
         <MessageCircle className="h-2.5 w-2.5" strokeWidth={1.7} />
         <Send className="h-2.5 w-2.5" strokeWidth={1.7} />
       </div>
-      <span className="text-[7px] font-semibold text-neutral-900">1.284 Me gusta</span>
+      <p className="text-[6.5px] text-neutral-800 leading-snug line-clamp-2">
+        <span className="font-semibold">dtgrowthpartners</span> ¿Tu negocio en Cartagena merece más clientes? 📲
+      </p>
     </div>
   </div>
 );
@@ -91,25 +91,25 @@ export const FacebookAdPreview = () => (
   <div className="absolute inset-0 bg-white flex flex-col font-body">
     <div className="px-2.5 pt-2.5 pb-1 text-[11px] font-bold tracking-tight text-[#1877F2]">facebook</div>
     <div className="flex items-center gap-1.5 px-2 pb-1">
-      <span className="grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full bg-[#0F76D6] text-white text-[6.5px] font-semibold" style={{ width: 18, height: 18 }}>
-        DT
+      <span className="grid shrink-0 place-items-center rounded-full bg-[#E4007C] text-white text-[6.5px] font-semibold" style={{ width: 18, height: 18 }}>
+        TR
       </span>
-      <div className="leading-tight">
-        <div className="text-[7.5px] font-semibold text-neutral-900">DT Growth Partners</div>
+      <div className="leading-tight min-w-0">
+        <div className="text-[7.5px] font-semibold text-neutral-900 truncate">Floristería Tati Ramos</div>
         <div className="text-[6px] text-neutral-500">Publicidad · 🌎</div>
       </div>
       <MoreHorizontal className="ml-auto h-2.5 w-2.5 text-neutral-400" />
     </div>
     <p className="px-2 pb-1 text-[6.5px] text-neutral-700 leading-snug">
-      Escala tu negocio con datos, no suposiciones.
+      👑 ¡El regalo más inolvidable para su graduación! 🎓🌹
     </p>
     <div className="relative flex-1 min-h-0 overflow-hidden">
-      <img src={adLocal} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={adTatiRamos} alt="Anuncio real de Floristería Tati Ramos en Facebook" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
     </div>
     <div className="flex items-center justify-between gap-1 bg-neutral-100 px-2 py-1.5">
       <div className="leading-tight min-w-0">
         <div className="text-[5.5px] text-neutral-400">api.whatsapp.com</div>
-        <div className="text-[6.5px] font-semibold text-neutral-800 truncate">Agenda tu consulta</div>
+        <div className="text-[6.5px] font-semibold text-neutral-800 truncate">Ramo Gigante de Grado</div>
       </div>
       <span className="shrink-0 rounded bg-[#25D366] text-white text-[6px] font-medium px-1.5 py-0.5">WhatsApp</span>
     </div>
@@ -118,24 +118,23 @@ export const FacebookAdPreview = () => (
 
 export const StoryPreview = () => (
   <div className="absolute inset-0 bg-black flex flex-col">
-    <img src={adCartagena} alt="" className="absolute inset-0 h-full w-full object-cover opacity-95" />
+    <img src={adEquilibrio} alt="Anuncio real de Equilibrio Clinic en Historias de Instagram" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+    <div className="absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-black/50 to-transparent" />
+    <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/60 to-transparent" />
     <div className="relative flex gap-0.5 px-1.5 pt-2">
       <span className="h-[2px] flex-1 rounded-full bg-white" />
       <span className="h-[2px] flex-1 rounded-full bg-white/30" />
       <span className="h-[2px] flex-1 rounded-full bg-white/30" />
     </div>
     <div className="relative flex items-center gap-1 px-1.5 pt-1.5">
-      <span className="grid place-items-center rounded-full bg-[#0F76D6] text-white text-[6px] font-semibold" style={{ width: 15, height: 15 }}>
-        DT
+      <span className="grid place-items-center rounded-full bg-[#7B2CBF] text-white text-[6px] font-semibold" style={{ width: 15, height: 15 }}>
+        EQ
       </span>
-      <span className="text-[6.5px] text-white font-body">dtgrowthpartners · <span className="text-white/70">Publicidad</span></span>
+      <span className="text-[6.5px] text-white font-body">equilibrio_clinic · <span className="text-white/70">Publicidad</span></span>
     </div>
     <div className="flex-1" />
-    <div className="relative px-2 pb-1 text-center">
-      <div className="text-[8px] text-white font-body font-medium leading-tight">Crecimiento medible para tu negocio</div>
-    </div>
     <div className="relative mx-auto mb-2.5 rounded-full bg-white px-2.5 py-1 text-[6.5px] font-semibold text-black font-body">
-      Más información
+      Enviar mensaje
     </div>
   </div>
 );
@@ -158,15 +157,15 @@ export const WhatsAppLeadPreview = () => (
     </div>
     <div className="flex-1 flex flex-col px-2 pt-2 gap-1 overflow-hidden">
       <div className="max-w-[88%] self-start rounded-[7px] rounded-tl-[2px] bg-white p-1.5 text-[7.5px] text-neutral-800 leading-snug">
-        Hola, vi su anuncio en Instagram 👋 ¿Aún está la promo?
+        Hola, vi el ramo de grado en Facebook 🎓 ¿Lo tienen para el viernes?
         <span className="block text-right text-[5.5px] text-neutral-400 mt-0.5">10:24</span>
       </div>
       <div className="max-w-[88%] self-start rounded-[7px] bg-white p-1.5 text-[7.5px] text-neutral-800 leading-snug">
-        ¿Cómo puedo agendar?
+        ¿Hacen domicilio?
         <span className="block text-right text-[5.5px] text-neutral-400 mt-0.5">10:25</span>
       </div>
       <div className="max-w-[88%] self-end rounded-[7px] rounded-tr-[2px] bg-[#DCF8C6] p-1.5 text-[7.5px] text-neutral-800 leading-snug">
-        ¡Claro! ¿Te sirve mañana a las 3 p.m.?
+        ¡Claro! Entregamos en toda Cartagena 🛵 ¿A qué dirección te lo enviamos?
         <span className="block text-right text-[5.5px] text-neutral-400 mt-0.5">10:26 ✓✓</span>
       </div>
     </div>
@@ -732,7 +731,7 @@ const ServicesHorizontal = () => {
     <div>
       <span className="sh-stagger block text-sm font-body text-white/80 mb-6">{t("services.kicker")}</span>
       <h2 className="sh-title font-heading font-normal text-white text-[13vw] md:text-[6.5vw] leading-[0.98] tracking-[-0.03em]">
-        {t("services.title")}
+        {t("services.title")}{" "}
         <br />
         <RotatingWord words={t("services.rotating").split("|")} interval={3100} className="font-semibold" />
       </h2>

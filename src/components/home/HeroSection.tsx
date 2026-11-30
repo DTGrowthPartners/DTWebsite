@@ -57,7 +57,7 @@ const HeroSection = () => {
         >
           {beforeWords.map((word, i) => (
             <motion.span key={`b-${i}`} {...wordEnter(i)} className="inline-block mr-[0.26em]">
-              {word}
+              {word}{" "}
             </motion.span>
           ))}
           {/* En móvil, la palabra rotativa vive sola en su renglón: los saltos
@@ -65,7 +65,7 @@ const HeroSection = () => {
               entre palabras cortas y largas. */}
           <span aria-hidden className="basis-full h-0 sm:hidden" />
           <motion.span {...wordEnter(beforeWords.length)} className="inline-block mr-[0.26em]">
-            <RotatingWord words={rotatingWords} className="font-semibold" innerClassName="gradient-text" />,
+            <RotatingWord words={rotatingWords} className="font-semibold" innerClassName="gradient-text" />,{" "}
           </motion.span>
           <span aria-hidden className="basis-full h-0 sm:hidden" />
           {afterWords.map((word, i) => (
@@ -74,7 +74,7 @@ const HeroSection = () => {
               {...wordEnter(beforeWords.length + 1 + i)}
               className="inline-block mr-[0.26em]"
             >
-              {word}
+              {word}{" "}
             </motion.span>
           ))}
         </h1>

@@ -78,6 +78,16 @@ const Navigation = () => {
   }, []);
 
 
+  // Franja de fondo al bajar: sin ella, los títulos pasaban por debajo del
+  // logo y del botón del menú y se mezclaban (sobre todo en móvil).
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const navLinks = [
     { name: t("nav.home"), path: "/" },
     { name: t("nav.cases"), path: "/#casos" },
@@ -141,6 +151,12 @@ const Navigation = () => {
 
   return (
     <nav ref={navRef} className="fixed top-4 w-full z-50 px-4 md:px-8 lg:px-16">
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 -top-4 h-[76px] md:h-[84px] bg-[#07060F]/75 backdrop-blur-xl border-b border-white/[0.06] transition-opacity duration-300 ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div className="max-w-[1600px] mx-auto">
         <div className="relative z-10 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center shrink-0">

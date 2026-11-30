@@ -11,9 +11,9 @@ import {
   StoryPreview,
   WhatsAppLeadPreview,
 } from "@/components/home/ServicesHorizontal";
-import adInsta from "@/assets/ads/ad-insta.webp";
-import adLocal from "@/assets/ads/ad-local.webp";
-import adCartagena from "@/assets/ads/ad-cartagena.webp";
+// Anuncios reales publicados en Meta (DTGP y clientes)
+import adDtgpReels from "@/assets/ads/ad-dtgp-reels.webp";
+import adTatiRamos from "@/assets/ads/ad-tatiramos-ramo-grado.webp";
 import Aurora from "@/components/effects/Aurora";
 import AnimatedCounter from "@/components/animations/AnimatedCounter";
 import SEO from "@/components/SEO";
@@ -78,7 +78,7 @@ const HERO_WORDS: Array<{ t?: string; g?: boolean; br?: boolean }> = [
 /* Mockups extra para la sección de formatos */
 const ReelsPreview = () => (
   <div className="absolute inset-0 bg-black flex flex-col font-body">
-    <img src={adLocal} alt="" className="absolute inset-0 h-full w-full object-cover opacity-95" />
+    <img src={adDtgpReels} alt="Anuncio real de DT Growth Partners en Reels" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
     <div className="relative px-2 pt-3 text-[10px] font-semibold text-white">Reels</div>
     <div className="flex-1" />
@@ -99,7 +99,7 @@ const ReelsPreview = () => (
         <span className="text-[6.5px] text-white">dtgrowthpartners · <span className="text-white/70">Publicidad</span></span>
       </div>
       <div className="mt-1.5 mr-8 rounded bg-white/95 py-1 text-center text-[6.5px] font-semibold text-black">
-        Más información
+        Enviar mensaje
       </div>
     </div>
   </div>
@@ -114,24 +114,15 @@ const MarketplacePreview = () => (
     <div className="grid grid-cols-2 gap-1 px-2 pb-2 flex-1 min-h-0 overflow-hidden">
       <div className="rounded-md overflow-hidden ring-1 ring-[#0F76D6]/60 flex flex-col bg-white">
         <div className="relative h-[58%] min-h-0 overflow-hidden">
-          <img src={adLocal} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={adTatiRamos} alt="Anuncio real de Floristería Tati Ramos en Marketplace" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="p-1 leading-tight">
           <div className="text-[5.5px] text-[#0F76D6] font-semibold">Patrocinado</div>
-          <div className="text-[6.5px] font-semibold text-neutral-900 truncate">DT Growth Partners</div>
-          <div className="text-[6px] text-neutral-500">Consulta gratis</div>
+          <div className="text-[6.5px] font-semibold text-neutral-900 truncate">Tati Ramos</div>
+          <div className="text-[6px] text-neutral-500">$245.000</div>
         </div>
       </div>
-      <div className="rounded-md overflow-hidden bg-neutral-100 flex flex-col">
-        <div className="relative h-[58%] min-h-0 overflow-hidden">
-          <img src={adCartagena} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        </div>
-        <div className="p-1 leading-tight">
-          <div className="text-[6.5px] font-semibold text-neutral-800">$1.250.000</div>
-          <div className="text-[6px] text-neutral-500 truncate">Cartagena</div>
-        </div>
-      </div>
-      {[0, 1].map((i) => (
+      {[0, 1, 2].map((i) => (
         <div key={i} className="rounded-md overflow-hidden bg-neutral-100 flex flex-col">
           <div className="h-[58%] bg-neutral-200" />
           <div className="p-1 space-y-0.5">

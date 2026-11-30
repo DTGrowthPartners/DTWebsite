@@ -55,10 +55,15 @@ const RotatingWord = ({ words, interval = 2600, className = "", innerClassName =
       animate={width !== null ? { width } : undefined}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
-      {/* Medidor invisible: hereda la tipografía y define el ancho objetivo */}
-      <span ref={measureRef} aria-hidden className="invisible absolute left-0 top-0 whitespace-nowrap">
-        {words[index]}
-      </span>
+      {/* Medidor invisible: hereda la tipografía y define el ancho objetivo.
+          El texto va en ::before (data-w) y no como nodo de texto: así Google,
+          los lectores de pantalla y las IA no leen la palabra dos veces. */}
+      <span
+        ref={measureRef}
+        aria-hidden
+        data-w={words[index]}
+        className="invisible absolute left-0 top-0 whitespace-nowrap before:content-[attr(data-w)]"
+      />
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

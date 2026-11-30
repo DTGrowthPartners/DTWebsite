@@ -50,7 +50,7 @@ const BlurText = ({ text, className = "", delay = 0, justify = "center" }: Props
         >
           {word}
         </motion.span>
-      ))}
+      )).flatMap((el, i) => (i ? [" ", el] : [el]))}
     </p>
   );
 };

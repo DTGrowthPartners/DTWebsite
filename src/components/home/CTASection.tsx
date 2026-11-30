@@ -27,7 +27,7 @@ const CTASection = () => {
             palabra más larga); en móvil sí puede partir */}
         {/* Sin gap-x: BlurText ya deja 0.28em tras "para"; con gap se duplicaba */}
         <h2 className="flex flex-wrap md:flex-nowrap items-baseline justify-center font-heading font-normal text-white text-5xl md:text-6xl lg:text-[5.5rem] xl:text-[6rem] leading-[1.02] tracking-[-0.024em]">
-          <BlurText text={t("cta.title")} />
+          <BlurText text={t("cta.title")} />{" "}
           <RotatingWord words={t("cta.rotating").split("|")} interval={2900} className="font-semibold" innerClassName="gradient-text" />
         </h2>
 
