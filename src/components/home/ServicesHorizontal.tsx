@@ -4,15 +4,12 @@ import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getLenis } from "@/lib/smooth-scroll";
-import { ArrowUpRight, ArrowRight, TrendingUp, Code, Zap, MessageCircle, Heart, Send, MoreHorizontal, Bot, FileText, Slack, Check } from "lucide-react";
+import { ArrowUpRight, ArrowRight, TrendingUp, Code, Zap, MessageCircle, Send, Bot, FileText, Slack, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { siGmail, siWhatsapp, siShopify, siHubspot } from "simple-icons";
-// Anuncios reales publicados en Meta (DTGP y clientes). Para rotarlos, cambiar
-// la imagen y el texto de cada preview; sacar las imágenes del Administrador
-// de anuncios (o del conector de Meta Ads) y dejarlas en ~480 px de ancho.
-import adTatiRamos from "@/assets/ads/ad-tatiramos-ramo-grado.webp";
-import adDtgp from "@/assets/ads/ad-dtgp-cartagena.webp";
-import adEquilibrio from "@/assets/ads/ad-equilibrio-story.webp";
+// Anuncios reales de DTGP y clientes, en carrusel (datos en RealAdPreviews)
+import { FacebookAdPreview, InstagramAdPreview, StoryPreview, WhatsAppLeadPreview } from "@/components/ads/RealAdPreviews";
+export { FacebookAdPreview, InstagramAdPreview, StoryPreview, WhatsAppLeadPreview };
 import { useLanguage } from "@/context/LanguageContext";
 import FadingVideo from "@/components/effects/FadingVideo";
 import RotatingWord from "@/components/effects/RotatingWord";
@@ -44,136 +41,6 @@ export const PhoneFrame = ({ children, compact = false }: { children: ReactNode;
           compact ? "h-[6px] w-[26px]" : "h-[9px] w-[38px]"
         }`}
       />
-    </div>
-  </div>
-);
-
-export const InstagramAdPreview = () => (
-  <div className="absolute inset-0 bg-white flex flex-col font-body">
-    <div className="flex items-center justify-between px-2.5 pt-3 pb-1.5">
-      <span className="text-[11px] font-semibold tracking-tight text-neutral-900">Instagram</span>
-      <div className="flex items-center gap-2 text-neutral-900">
-        <Heart className="h-3 w-3" strokeWidth={1.7} />
-        <Send className="h-3 w-3" strokeWidth={1.7} />
-      </div>
-    </div>
-    <div className="flex items-center gap-1.5 px-2 pb-1.5">
-      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0F76D6] text-white text-[7px] font-semibold">
-        DT
-      </span>
-      <div className="leading-tight">
-        <div className="text-[8px] font-semibold text-neutral-900">dtgrowthpartners</div>
-        <div className="text-[6.5px] text-neutral-500">Publicidad</div>
-      </div>
-      <MoreHorizontal className="ml-auto h-3 w-3 text-neutral-500" />
-    </div>
-    <div className="relative flex-1 min-h-0 overflow-hidden">
-      <img src={adDtgp} alt="Anuncio real de DT Growth Partners en Instagram" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
-    </div>
-    <div className="flex items-center justify-between bg-[#0F76D6] px-2.5 py-1.5">
-      <span className="text-[8px] font-medium text-white">Enviar mensaje</span>
-      <span className="text-[8px] text-white">›</span>
-    </div>
-    <div className="px-2 py-1.5 leading-tight">
-      <div className="flex items-center gap-1.5 text-neutral-900 pb-0.5">
-        <Heart className="h-2.5 w-2.5" strokeWidth={1.7} />
-        <MessageCircle className="h-2.5 w-2.5" strokeWidth={1.7} />
-        <Send className="h-2.5 w-2.5" strokeWidth={1.7} />
-      </div>
-      <p className="text-[6.5px] text-neutral-800 leading-snug line-clamp-2">
-        <span className="font-semibold">dtgrowthpartners</span> ¿Tu negocio en Cartagena merece más clientes? 📲
-      </p>
-    </div>
-  </div>
-);
-
-export const FacebookAdPreview = () => (
-  <div className="absolute inset-0 bg-white flex flex-col font-body">
-    <div className="px-2.5 pt-2.5 pb-1 text-[11px] font-bold tracking-tight text-[#1877F2]">facebook</div>
-    <div className="flex items-center gap-1.5 px-2 pb-1">
-      <span className="grid shrink-0 place-items-center rounded-full bg-[#E4007C] text-white text-[6.5px] font-semibold" style={{ width: 18, height: 18 }}>
-        TR
-      </span>
-      <div className="leading-tight min-w-0">
-        <div className="text-[7.5px] font-semibold text-neutral-900 truncate">Floristería Tati Ramos</div>
-        <div className="text-[6px] text-neutral-500">Publicidad · 🌎</div>
-      </div>
-      <MoreHorizontal className="ml-auto h-2.5 w-2.5 text-neutral-400" />
-    </div>
-    <p className="px-2 pb-1 text-[6.5px] text-neutral-700 leading-snug">
-      👑 ¡El regalo más inolvidable para su graduación! 🎓🌹
-    </p>
-    <div className="relative flex-1 min-h-0 overflow-hidden">
-      <img src={adTatiRamos} alt="Anuncio real de Floristería Tati Ramos en Facebook" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-    </div>
-    <div className="flex items-center justify-between gap-1 bg-neutral-100 px-2 py-1.5">
-      <div className="leading-tight min-w-0">
-        <div className="text-[5.5px] text-neutral-400">api.whatsapp.com</div>
-        <div className="text-[6.5px] font-semibold text-neutral-800 truncate">Ramo Gigante de Grado</div>
-      </div>
-      <span className="shrink-0 rounded bg-[#25D366] text-white text-[6px] font-medium px-1.5 py-0.5">WhatsApp</span>
-    </div>
-  </div>
-);
-
-export const StoryPreview = () => (
-  <div className="absolute inset-0 bg-black flex flex-col">
-    <img src={adEquilibrio} alt="Anuncio real de Equilibrio Clinic en Historias de Instagram" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-    <div className="absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-black/50 to-transparent" />
-    <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/60 to-transparent" />
-    <div className="relative flex gap-0.5 px-1.5 pt-2">
-      <span className="h-[2px] flex-1 rounded-full bg-white" />
-      <span className="h-[2px] flex-1 rounded-full bg-white/30" />
-      <span className="h-[2px] flex-1 rounded-full bg-white/30" />
-    </div>
-    <div className="relative flex items-center gap-1 px-1.5 pt-1.5">
-      <span className="grid place-items-center rounded-full bg-[#7B2CBF] text-white text-[6px] font-semibold" style={{ width: 15, height: 15 }}>
-        EQ
-      </span>
-      <span className="text-[6.5px] text-white font-body">equilibrio_clinic · <span className="text-white/70">Publicidad</span></span>
-    </div>
-    <div className="flex-1" />
-    <div className="relative mx-auto mb-2.5 rounded-full bg-white px-2.5 py-1 text-[6.5px] font-semibold text-black font-body">
-      Enviar mensaje
-    </div>
-  </div>
-);
-
-export const WhatsAppLeadPreview = () => (
-  <div className="absolute inset-0 bg-[#EFE7DC] flex flex-col font-body">
-    <div className="flex items-center gap-1.5 bg-[#075E54] px-2 pt-3 pb-1.5 text-white">
-      <span aria-hidden className="text-[11px] leading-none">‹</span>
-      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/90 text-[#075E54] text-[7px] font-semibold">
-        L
-      </span>
-      <div className="flex-1 leading-tight min-w-0">
-        <div className="text-[8px] font-medium truncate">Laura G.</div>
-        <div className="text-[6.5px] text-white/70">en línea</div>
-      </div>
-      <MoreHorizontal className="h-3 w-3" />
-    </div>
-    <div className="mx-auto mt-2 rounded-[5px] bg-white/90 px-1.5 py-0.5 text-[6px] text-neutral-500">
-      Lead desde tu anuncio en Meta
-    </div>
-    <div className="flex-1 flex flex-col px-2 pt-2 gap-1 overflow-hidden">
-      <div className="max-w-[88%] self-start rounded-[7px] rounded-tl-[2px] bg-white p-1.5 text-[7.5px] text-neutral-800 leading-snug">
-        Hola, vi el ramo de grado en Facebook 🎓 ¿Lo tienen para el viernes?
-        <span className="block text-right text-[5.5px] text-neutral-400 mt-0.5">10:24</span>
-      </div>
-      <div className="max-w-[88%] self-start rounded-[7px] bg-white p-1.5 text-[7.5px] text-neutral-800 leading-snug">
-        ¿Hacen domicilio?
-        <span className="block text-right text-[5.5px] text-neutral-400 mt-0.5">10:25</span>
-      </div>
-      <div className="max-w-[88%] self-end rounded-[7px] rounded-tr-[2px] bg-[#DCF8C6] p-1.5 text-[7.5px] text-neutral-800 leading-snug">
-        ¡Claro! Entregamos en toda Cartagena 🛵 ¿A qué dirección te lo enviamos?
-        <span className="block text-right text-[5.5px] text-neutral-400 mt-0.5">10:26 ✓✓</span>
-      </div>
-    </div>
-    <div className="flex items-center gap-1 p-1.5">
-      <div className="flex-1 rounded-full bg-white px-2 py-1 text-[7px] text-neutral-400">Mensaje</div>
-      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
-        <Send className="h-2.5 w-2.5" strokeWidth={1.8} />
-      </span>
     </div>
   </div>
 );
