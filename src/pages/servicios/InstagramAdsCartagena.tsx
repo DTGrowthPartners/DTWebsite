@@ -467,9 +467,9 @@ const InstagramAdsCartagena = () => {
                 <ScaleOnHover>
                   <Card className="bg-white/5 border-white/10">
                     <CardContent className="p-6">
-                      <h3 className="text-lg font-semibold text-pink-400 mb-1">Inicial</h3>
+                      <h3 className="text-lg font-semibold text-pink-400 mb-1">Starter</h3>
                       <p className="text-sm text-gray-500 mb-4">Negocios que arrancan en Instagram</p>
-                      <div className="text-3xl font-bold text-white mb-4">$800.000 <span className="text-base font-normal text-gray-400">COP/mes</span></div>
+                      <div className="text-3xl font-bold text-white mb-4">$2.000.000 <span className="text-base font-normal text-gray-400">COP/mes</span><span className="mt-1 block text-xs font-normal text-gray-400">+ 10% de la inversión en pauta</span></div>
                       <ul className="space-y-2 text-gray-300 text-sm mb-6">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-pink-400 mt-0.5 flex-shrink-0" />
@@ -504,13 +504,13 @@ const InstagramAdsCartagena = () => {
                         Más Popular
                       </div>
                       <CardContent className="p-6">
-                        <h3 className="text-lg font-semibold text-pink-400 mb-1">Crecimiento</h3>
+                        <h3 className="text-lg font-semibold text-pink-400 mb-1">Growth</h3>
                         <p className="text-sm text-gray-500 mb-4">Negocios visuales en expansión</p>
-                        <div className="text-3xl font-bold text-white mb-4">$1.500.000 <span className="text-base font-normal text-gray-400">COP/mes</span></div>
+                        <div className="text-3xl font-bold text-white mb-4">$3.500.000 <span className="text-base font-normal text-gray-400">COP/mes</span><span className="mt-1 block text-xs font-normal text-gray-400">+ 10% de la inversión en pauta</span></div>
                         <ul className="space-y-2 text-gray-300 text-sm mb-6">
                           <li className="flex items-start gap-2">
                             <CheckCircle className="h-4 w-4 text-pink-400 mt-0.5 flex-shrink-0" />
-                            <span>Todo lo del plan Inicial</span>
+                            <span>Todo lo del plan Starter</span>
                           </li>
                           <li className="flex items-start gap-2">
                             <CheckCircle className="h-4 w-4 text-pink-400 mt-0.5 flex-shrink-0" />
@@ -538,13 +538,13 @@ const InstagramAdsCartagena = () => {
                 <ScaleOnHover>
                   <Card className="bg-white/5 border-white/10">
                     <CardContent className="p-6">
-                      <h3 className="text-lg font-semibold text-pink-400 mb-1">Escala</h3>
+                      <h3 className="text-lg font-semibold text-pink-400 mb-1">Scale</h3>
                       <p className="text-sm text-gray-500 mb-4">Máximo rendimiento visual</p>
-                      <div className="text-3xl font-bold text-white mb-4">$2.500.000 <span className="text-base font-normal text-gray-400">COP/mes</span></div>
+                      <div className="text-3xl font-bold text-white mb-4">$5.000.000 <span className="text-base font-normal text-gray-400">COP/mes</span><span className="mt-1 block text-xs font-normal text-gray-400">+ 10% de la inversión en pauta</span></div>
                       <ul className="space-y-2 text-gray-300 text-sm mb-6">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-pink-400 mt-0.5 flex-shrink-0" />
-                          <span>Todo lo del plan Crecimiento</span>
+                          <span>Todo lo del plan Growth</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-pink-400 mt-0.5 flex-shrink-0" />
@@ -571,7 +571,7 @@ const InstagramAdsCartagena = () => {
             <FadeInView direction="up" delay={0.3}>
               <p className="text-gray-500 text-sm text-center mt-6">
                 * Los precios de gestión no incluyen la pauta publicitaria, que se paga directamente a Meta.
-                Todos los precios están en pesos colombianos (COP) e incluyen IVA.
+                A cada plan se suma el 10% de la inversión en anuncios. Precios en pesos colombianos (COP), sin permanencia.
               </p>
             </FadeInView>
           </div>

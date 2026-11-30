@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     question: "¿Cuánto cuesta contratar una agencia de marketing digital en Cartagena?",
-    answer: "Depende del alcance de los servicios. Una gestión de campañas publicitarias va desde $1.500.000 COP/mes. Un proyecto de desarrollo web profesional puede ir desde $3.000.000 COP. Las automatizaciones y chatbots se cotizan según complejidad. En DT Growth Partners hacemos un diagnóstico gratuito para darte una cotización ajustada a lo que realmente necesitás.",
+    answer: "Depende del alcance de los servicios. La gestión de campañas en Meta Ads tiene planes desde $2.000.000 COP/mes más el 10% de la inversión en anuncios. Un proyecto de desarrollo web profesional puede ir desde $3.000.000 COP. Las automatizaciones y chatbots se cotizan según complejidad. En DT Growth Partners hacemos un diagnóstico gratuito para darte una cotización ajustada a lo que realmente necesitas.",
   },
   {
     question: "¿En cuánto tiempo se ven resultados con marketing digital?",
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     question: "¿DT Growth Partners solo trabaja con empresas grandes?",
-    answer: "No. Trabajamos con negocios de todos los tamaños: desde emprendedores que están lanzando su primer producto digital hasta empresas consolidadas que necesitan escalar sus operaciones con tecnología. Lo importante es que tengás disposición a invertir estratégicamente y a trabajar de la mano con nuestro equipo.",
+    answer: "No. Trabajamos con negocios de todos los tamaños: desde emprendedores que están lanzando su primer producto digital hasta empresas consolidadas que necesitan escalar sus operaciones con tecnología. Lo importante es que tengas disposición a invertir estratégicamente y a trabajar de la mano con nuestro equipo.",
   },
   {
     question: "¿Qué diferencia a DT Growth Partners de otras agencias en Cartagena?",
@@ -152,7 +152,7 @@ const AgenciaMarketingDigitalCartagena = () => {
               {
                 icon: Bot,
                 title: "IA y Automatización",
-                desc: "Chatbots inteligentes, flujos de WhatsApp automatizados y sistemas que trabajan 24/7 atendiendo, calificando y nutriendo leads mientras vos dormís.",
+                desc: "Chatbots inteligentes, flujos de WhatsApp automatizados y sistemas que trabajan 24/7 atendiendo, calificando y nutriendo leads mientras tú duermes.",
               },
             ].map((item, i) => (
               <StaggerItem key={i}>
@@ -352,7 +352,7 @@ const AgenciaMarketingDigitalCartagena = () => {
               {
                 step: "02",
                 title: "Estrategia",
-                desc: "Diseñamos un plan de acción con canales, presupuestos, timelines y KPIs claros. Definimos qué servicios necesitás y cómo se integran entre sí.",
+                desc: "Diseñamos un plan de acción con canales, presupuestos, timelines y KPIs claros. Definimos qué servicios necesitas y cómo se integran entre sí.",
               },
               {
                 step: "03",
@@ -407,7 +407,7 @@ const AgenciaMarketingDigitalCartagena = () => {
               {
                 icon: Code,
                 title: "Desarrollo propio, no tercerizado",
-                desc: "Tenemos equipo de desarrollo web interno. No tercerizamos a freelancers desconocidos. Eso significa control de calidad, cumplimiento de plazos y soporte directo cuando lo necesitás.",
+                desc: "Tenemos equipo de desarrollo web interno. No tercerizamos a freelancers desconocidos. Eso significa control de calidad, cumplimiento de plazos y soporte directo cuando lo necesitas.",
               },
               {
                 icon: Bot,
@@ -432,7 +432,7 @@ const AgenciaMarketingDigitalCartagena = () => {
               {
                 icon: MessageCircle,
                 title: "Comunicación directa y constante",
-                desc: "Hablamos por WhatsApp, hacemos llamadas semanales y estamos disponibles cuando necesitás una respuesta rápida. Sin tickets de soporte ni esperas de 48 horas. Tu negocio no puede esperar.",
+                desc: "Hablamos por WhatsApp, hacemos llamadas semanales y estamos disponibles cuando necesitas una respuesta rápida. Sin tickets de soporte ni esperas de 48 horas. Tu negocio no puede esperar.",
               },
             ].map((item, i) => (
               <StaggerItem key={i}>
@@ -451,7 +451,7 @@ const AgenciaMarketingDigitalCartagena = () => {
           <FadeInView direction="up" delay={0.3}>
             <div className="text-center mt-10">
               <p className="text-muted-foreground mb-2">
-                Conocé más sobre nuestros servicios de{" "}
+                Conoce más sobre nuestros servicios de{" "}
                 <Link to="/servicios/meta-ads-cartagena" className="text-primary underline hover:text-primary/80">
                   Meta Ads en Cartagena
                 </Link>{" "}
@@ -551,7 +551,7 @@ const AgenciaMarketingDigitalCartagena = () => {
           <FadeInView direction="up" delay={0.1}>
             <p className="text-muted-foreground text-lg mb-4 max-w-xl mx-auto">
               Hablemos directo por WhatsApp. Te hacemos un diagnóstico gratuito de tu situación
-              actual y te decimos con honestidad qué servicios necesitás y cuáles no. Sin
+              actual y te decimos con honestidad qué servicios necesitas y cuáles no. Sin
               compromiso, sin presión de venta.
             </p>
           </FadeInView>
@@ -578,7 +578,7 @@ const AgenciaMarketingDigitalCartagena = () => {
           <FadeInView direction="up" delay={0.3}>
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
               <Button size="lg" className="text-lg px-10 py-7">
-                Escribinos por WhatsApp <ArrowRight className="ml-2 h-5 w-5" />
+                Escríbenos por WhatsApp <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </a>
             <p className="text-xs text-muted-foreground mt-4">

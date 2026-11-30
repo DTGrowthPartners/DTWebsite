@@ -818,9 +818,9 @@ const WhatsAppMarketingCartagena = () => {
                   <ScaleOnHover scale={1.04} lift={8} glow>
                     <Card className="bg-background/50 border-border/50">
                       <CardContent className="p-6 space-y-4 text-center">
-                        <h3 className="text-lg font-semibold text-muted-foreground">Inicio</h3>
-                        <div className="text-3xl font-bold text-foreground">$800.000</div>
-                        <p className="text-sm text-muted-foreground">COP/mes gestión</p>
+                        <h3 className="text-lg font-semibold text-muted-foreground">Starter</h3>
+                        <div className="text-3xl font-bold text-foreground">$2.000.000</div>
+                        <p className="text-sm text-muted-foreground">COP/mes de gestión + 10% de la pauta</p>
                         <div className="border-t border-border/50 pt-4 space-y-2 text-sm text-left">
                           <p className="flex items-start gap-2">
                             <CheckCircle className="w-4 h-4 text-[#25D366] mt-0.5 flex-shrink-0" />
@@ -853,9 +853,9 @@ const WhatsAppMarketingCartagena = () => {
                           <span className="bg-[#25D366] text-white text-xs font-semibold px-4 py-1 rounded-full">Más popular</span>
                         </div>
                         <CardContent className="p-6 space-y-4 text-center">
-                          <h3 className="text-lg font-semibold text-[#25D366]">Crecimiento</h3>
-                          <div className="text-3xl font-bold text-foreground">$1.500.000</div>
-                          <p className="text-sm text-muted-foreground">COP/mes gestión</p>
+                          <h3 className="text-lg font-semibold text-[#25D366]">Growth</h3>
+                          <div className="text-3xl font-bold text-foreground">$3.500.000</div>
+                          <p className="text-sm text-muted-foreground">COP/mes de gestión + 10% de la pauta</p>
                           <div className="border-t border-border/50 pt-4 space-y-2 text-sm text-left">
                             <p className="flex items-start gap-2">
                               <CheckCircle className="w-4 h-4 text-[#25D366] mt-0.5 flex-shrink-0" />
@@ -889,9 +889,9 @@ const WhatsAppMarketingCartagena = () => {
                   <ScaleOnHover scale={1.04} lift={8} glow>
                     <Card className="bg-background/50 border-border/50">
                       <CardContent className="p-6 space-y-4 text-center">
-                        <h3 className="text-lg font-semibold text-muted-foreground">Escala</h3>
-                        <div className="text-3xl font-bold text-foreground">$3.000.000</div>
-                        <p className="text-sm text-muted-foreground">COP/mes gestión</p>
+                        <h3 className="text-lg font-semibold text-muted-foreground">Scale</h3>
+                        <div className="text-3xl font-bold text-foreground">$5.000.000</div>
+                        <p className="text-sm text-muted-foreground">COP/mes de gestión + 10% de la pauta</p>
                         <div className="border-t border-border/50 pt-4 space-y-2 text-sm text-left">
                           <p className="flex items-start gap-2">
                             <CheckCircle className="w-4 h-4 text-[#25D366] mt-0.5 flex-shrink-0" />

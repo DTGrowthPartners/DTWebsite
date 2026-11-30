@@ -11,7 +11,7 @@ import { FadeInView, StaggerContainer, StaggerItem, AnimatedCounter, ScaleOnHove
 const faqs = [
   {
     question: "¿Cuánto cobra una agencia de publicidad en Cartagena?",
-    answer: "Los precios varían según el alcance del servicio. Una agencia profesional en Cartagena cobra entre $1.500.000 y $5.000.000 COP mensuales por gestión de campañas, sin incluir el presupuesto de pauta. Desconfiá de precios demasiado bajos: suelen significar trabajo automatizado sin estrategia real.",
+    answer: "Los precios varían según el alcance del servicio. Una agencia profesional en Cartagena cobra entre $1.500.000 y $5.000.000 COP mensuales por gestión de campañas, sin incluir el presupuesto de pauta. En DT Growth Partners los planes son Starter $2.000.000, Growth $3.500.000 y Scale $5.000.000 COP al mes, más el 10% de la inversión en anuncios. Desconfía de precios demasiado bajos: suelen significar trabajo automatizado sin estrategia real.",
   },
   {
     question: "¿Qué diferencia hay entre una agencia de publicidad y una de marketing digital?",
@@ -19,15 +19,15 @@ const faqs = [
   },
   {
     question: "¿Cuánto tiempo toma ver resultados con una agencia?",
-    answer: "Con campañas de pauta digital, los primeros leads pueden llegar en 48 horas. Sin embargo, para optimizar campañas y alcanzar un ROAS estable necesitás entre 4 y 8 semanas. Cualquier agencia que prometa resultados inmediatos sin fase de pruebas no está siendo honesta.",
+    answer: "Con campañas de pauta digital, los primeros leads pueden llegar en 48 horas. Sin embargo, para optimizar campañas y alcanzar un ROAS estable necesitas entre 4 y 8 semanas. Cualquier agencia que prometa resultados inmediatos sin fase de pruebas no está siendo honesta.",
   },
   {
     question: "¿Necesito una agencia o puedo hacer publicidad yo mismo?",
-    answer: "Podés hacerlo vos mismo si tenés tiempo para aprender, probar y optimizar. El problema es que los errores cuestan plata: segmentaciones mal hechas, creativos que no convierten, presupuesto mal distribuido. Una agencia con experiencia te ahorra esos costos de aprendizaje y acelera resultados.",
+    answer: "Puedes hacerlo tú mismo si tienes tiempo para aprender, probar y optimizar. El problema es que los errores cuestan plata: segmentaciones mal hechas, creativos que no convierten, presupuesto mal distribuido. Una agencia con experiencia te ahorra esos costos de aprendizaje y acelera resultados.",
   },
   {
     question: "¿Cómo sé si mi agencia actual está haciendo buen trabajo?",
-    answer: "Pedí acceso completo a las plataformas publicitarias, exigí reportes con métricas de negocio (costo por lead, ROAS, costo por venta) y no solo métricas de vanidad (alcance, impresiones). Si tu agencia se niega a dar acceso o solo muestra likes, es una señal de alerta seria.",
+    answer: "Pide acceso completo a las plataformas publicitarias, exigí reportes con métricas de negocio (costo por lead, ROAS, costo por venta) y no solo métricas de vanidad (alcance, impresiones). Si tu agencia se niega a dar acceso o solo muestra likes, es una señal de alerta seria.",
   },
   {
     question: "¿DT Growth Partners trabaja solo con empresas grandes?",
@@ -80,7 +80,7 @@ const AgenciaPublicidadCartagena = () => {
           <FadeInView direction="up" delay={0.2}>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mb-4">
               Elegir una agencia de publicidad en Cartagena no debería ser un salto de fe.
-              Necesitás un equipo que conozca el mercado local, que te muestre números reales
+              Necesitas un equipo que conozca el mercado local, que te muestre números reales
               y que no te amarre con contratos eternos. Acá te contamos qué buscar, qué evitar
               y por qué trabajar con nosotros es diferente.
             </p>
@@ -144,17 +144,17 @@ const AgenciaPublicidadCartagena = () => {
               {
                 icon: Users,
                 title: "Equipo dedicado, no bots",
-                desc: "Preguntá quién va a gestionar tu cuenta. Necesitás un estratega real que conozca tu negocio, no un software automatizado.",
+                desc: "Pregunta quién va a gestionar tu cuenta. Necesitas un estratega real que conozca tu negocio, no un software automatizado.",
               },
               {
                 icon: TrendingUp,
                 title: "Casos de éxito verificables",
-                desc: "Pedí resultados concretos: números, contexto, periodo. Los testimonios genéricos sin datos no prueban nada.",
+                desc: "Pide resultados concretos: números, contexto, periodo. Los testimonios genéricos sin datos no prueban nada.",
               },
               {
                 icon: Award,
                 title: "Enfoque en retorno de inversión",
-                desc: "La métrica que importa es cuánto ganás por cada peso invertido. Si la agencia solo habla de likes y alcance, no entiende tu negocio.",
+                desc: "La métrica que importa es cuánto ganas por cada peso invertido. Si la agencia solo habla de likes y alcance, no entiende tu negocio.",
               },
             ].map((item, i) => (
               <StaggerItem key={i}>
@@ -184,7 +184,7 @@ const AgenciaPublicidadCartagena = () => {
           <FadeInView direction="up" delay={0.1}>
             <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-12">
               Cada opción tiene ventajas y desventajas reales. Acá te lo explicamos sin sesgo
-              para que tomés la mejor decisión para tu negocio en Cartagena.
+              para que tomes la mejor decisión para tu negocio en Cartagena.
             </p>
           </FadeInView>
           <StaggerContainer className="grid md:grid-cols-3 gap-6">
@@ -304,7 +304,7 @@ const AgenciaPublicidadCartagena = () => {
                       <ul className="space-y-2">
                         {[
                           "Costo más alto (salario + prestaciones + herramientas)",
-                          "Necesitás contratar mínimo 2-3 personas para cubrir todo",
+                          "Necesitas contratar mínimo 2-3 personas para cubrir todo",
                           "Curva de aprendizaje costosa si no tienen experiencia",
                           "Visión limitada a una sola industria",
                           "Riesgo alto si el empleado renuncia",
@@ -339,7 +339,7 @@ const AgenciaPublicidadCartagena = () => {
           <FadeInView direction="up" delay={0.1}>
             <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-12">
               En Cartagena hay agencias serias y otras que solo quieren cobrarte. Estas son
-              las red flags que debés identificar antes de firmar cualquier contrato.
+              las red flags que debes identificar antes de firmar cualquier contrato.
             </p>
           </FadeInView>
           <StaggerContainer staggerDelay={0.1} className="grid md:grid-cols-2 gap-6">
@@ -367,7 +367,7 @@ const AgenciaPublicidadCartagena = () => {
               {
                 flag: "No tienen especialización clara",
                 detail:
-                  "Una agencia que hace \"de todo\" (branding, eventos, redes, web, SEO, publicidad, diseño de interiores) probablemente no hace nada bien. Buscá especialistas en lo que necesitás.",
+                  "Una agencia que hace \"de todo\" (branding, eventos, redes, web, SEO, publicidad, diseño de interiores) probablemente no hace nada bien. Busca especialistas en lo que necesitas.",
               },
               {
                 flag: "No conocen el mercado de Cartagena",
@@ -442,11 +442,11 @@ const AgenciaPublicidadCartagena = () => {
               {[
                 {
                   title: "Sin contratos de permanencia",
-                  desc: "Trabajamos mes a mes. Si los resultados no te convencen, podés irte sin penalidad. Esa es nuestra forma de demostrarte que confiamos en lo que hacemos.",
+                  desc: "Trabajamos mes a mes. Si los resultados no te convencen, puedes irte sin penalidad. Esa es nuestra forma de demostrarte que confiamos en lo que hacemos.",
                 },
                 {
                   title: "Comunicación directa y constante",
-                  desc: "Nada de tickets de soporte ni respuestas en 48 horas. Hablamos por WhatsApp, hacemos llamadas semanales y estamos disponibles cuando necesitás una respuesta rápida.",
+                  desc: "Nada de tickets de soporte ni respuestas en 48 horas. Hablamos por WhatsApp, hacemos llamadas semanales y estamos disponibles cuando necesitas una respuesta rápida.",
                 },
                 {
                   title: "Enfoque en negocios locales y regionales",
@@ -468,7 +468,7 @@ const AgenciaPublicidadCartagena = () => {
           <FadeInView direction="up" delay={0.3}>
             <div className="text-center mt-10">
               <p className="text-muted-foreground mb-2">
-                Conocé más sobre nuestros servicios de{" "}
+                Conoce más sobre nuestros servicios de{" "}
                 <Link to="/servicios/meta-ads-cartagena" className="text-primary underline hover:text-primary/80">
                   Meta Ads en Cartagena
                 </Link>.
@@ -525,8 +525,8 @@ const AgenciaPublicidadCartagena = () => {
           </FadeInView>
           <FadeInView direction="up" delay={0.1}>
             <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-12">
-              Ser transparentes con precios es parte de nuestra filosofía. Estos son los rangos
-              reales del mercado en Cartagena para que tengas expectativas claras.
+              Ser transparentes con precios es parte de nuestra filosofía. Estos son nuestros planes de
+              gestión mensual, sin letra pequeña.
             </p>
           </FadeInView>
           <StaggerContainer className="grid md:grid-cols-3 gap-6">
@@ -534,9 +534,9 @@ const AgenciaPublicidadCartagena = () => {
               <ScaleOnHover>
                 <Card className="bg-card/50 border-border/50">
                   <CardContent className="p-6 text-center">
-                    <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">Emprendimiento</p>
-                    <p className="text-3xl font-bold text-primary mb-1">$1.5M - $2.5M</p>
-                    <p className="text-xs text-muted-foreground mb-4">COP / mes (sin incluir pauta)</p>
+                    <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">Starter · Emprendimiento</p>
+                    <p className="text-3xl font-bold text-primary mb-1">$2.000.000</p>
+                    <p className="text-xs text-muted-foreground mb-4">COP / mes + 10% de la inversión en pauta</p>
                     <ul className="text-sm text-muted-foreground space-y-2 text-left">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-primary mt-0.5 shrink-0" />
@@ -568,9 +568,9 @@ const AgenciaPublicidadCartagena = () => {
                       Más popular
                     </div>
                     <CardContent className="p-6 pt-8 text-center">
-                      <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">Negocio en crecimiento</p>
-                      <p className="text-3xl font-bold text-primary mb-1">$2.5M - $4M</p>
-                      <p className="text-xs text-muted-foreground mb-4">COP / mes (sin incluir pauta)</p>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">Growth · En crecimiento</p>
+                      <p className="text-3xl font-bold text-primary mb-1">$3.500.000</p>
+                      <p className="text-xs text-muted-foreground mb-4">COP / mes + 10% de la inversión en pauta</p>
                       <ul className="text-sm text-muted-foreground space-y-2 text-left">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="h-4 w-4 text-primary mt-0.5 shrink-0" />
@@ -603,9 +603,9 @@ const AgenciaPublicidadCartagena = () => {
               <ScaleOnHover>
                 <Card className="bg-card/50 border-border/50">
                   <CardContent className="p-6 text-center">
-                    <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">Empresa consolidada</p>
-                    <p className="text-3xl font-bold text-primary mb-1">$4M - $8M+</p>
-                    <p className="text-xs text-muted-foreground mb-4">COP / mes (sin incluir pauta)</p>
+                    <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">Scale · Empresa consolidada</p>
+                    <p className="text-3xl font-bold text-primary mb-1">$5.000.000</p>
+                    <p className="text-xs text-muted-foreground mb-4">COP / mes + 10% de la inversión en pauta</p>
                     <ul className="text-sm text-muted-foreground space-y-2 text-left">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-primary mt-0.5 shrink-0" />
@@ -686,7 +686,7 @@ const AgenciaPublicidadCartagena = () => {
               Sin compromiso, sin presión de venta.
             </p>
             <p className="text-muted-foreground text-sm mb-8">
-              También podés explorar nuestros servicios de{" "}
+              También puedes explorar nuestros servicios de{" "}
               <Link to="/servicios/publicidad-digital-cartagena" className="text-primary underline hover:text-primary/80">
                 publicidad digital en Cartagena
               </Link>{" "}
@@ -697,7 +697,7 @@ const AgenciaPublicidadCartagena = () => {
             </p>
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
               <Button size="lg" className="text-lg px-10 py-7">
-                Escribinos por WhatsApp <ArrowRight className="ml-2 h-5 w-5" />
+                Escríbenos por WhatsApp <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </a>
             <p className="text-xs text-muted-foreground mt-4">

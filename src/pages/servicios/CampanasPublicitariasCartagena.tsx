@@ -12,7 +12,7 @@ import { motion } from "framer-motion";
 const faqData = [
   {
     question: "¿Cuánto cuesta una campaña publicitaria en Cartagena?",
-    answer: "El costo tiene dos componentes: la gestión profesional y el presupuesto de pauta. La gestión mensual oscila entre $1.200.000 y $4.000.000 COP dependiendo de la cantidad de campañas y plataformas. El presupuesto de pauta lo definimos según tus objetivos, pero recomendamos un mínimo de $800.000 COP mensuales para obtener datos suficientes que permitan optimizar. En DT Growth Partners te mostramos exactamente cómo se distribuye cada peso."
+    answer: "El costo tiene dos componentes: la gestión profesional y el presupuesto de pauta. La gestión tiene tres planes mensuales: Starter $2.000.000 COP, Growth $3.500.000 COP y Scale $5.000.000 COP, más el 10% de la inversión en anuncios. Sin permanencia. El presupuesto de pauta lo definimos según tus objetivos, pero recomendamos un mínimo de $800.000 COP mensuales para obtener datos suficientes que permitan optimizar. En DT Growth Partners te mostramos exactamente cómo se distribuye cada peso."
   },
   {
     question: "¿En cuánto tiempo se ven resultados con una campaña publicitaria?",
@@ -28,11 +28,11 @@ const faqData = [
   },
   {
     question: "¿Necesito tener página web para hacer campañas publicitarias?",
-    answer: "No es obligatorio, pero sí recomendable. Sin página web, podemos crear campañas con objetivo de mensajes a WhatsApp o formularios nativos en Meta. Con página web, podemos instalar el Pixel de seguimiento, hacer retargeting y medir conversiones con mayor precisión. Si no tenés web, te asesoramos sobre landing pages optimizadas que pueden aumentar tu tasa de conversión entre un 20% y un 40%."
+    answer: "No es obligatorio, pero sí recomendable. Sin página web, podemos crear campañas con objetivo de mensajes a WhatsApp o formularios nativos en Meta. Con página web, podemos instalar el Pixel de seguimiento, hacer retargeting y medir conversiones con mayor precisión. Si no tienes web, te asesoramos sobre landing pages optimizadas que pueden aumentar tu tasa de conversión entre un 20% y un 40%."
   },
   {
     question: "¿Cómo sé que mis campañas están funcionando?",
-    answer: "Cada mes recibís un reporte detallado con métricas de negocio: leads generados, costo por lead, ROAS, inversión total y desglose por campaña. Además, tenés acceso 24/7 a tus cuentas publicitarias para verificar los datos en tiempo real. No trabajamos con información oculta. También hacemos una reunión mensual para revisar resultados y planificar el siguiente mes."
+    answer: "Cada mes recibes un reporte detallado con métricas de negocio: leads generados, costo por lead, ROAS, inversión total y desglose por campaña. Además, tienes acceso 24/7 a tus cuentas publicitarias para verificar los datos en tiempo real. No trabajamos con información oculta. También hacemos una reunión mensual para revisar resultados y planificar el siguiente mes."
   }
 ];
 
@@ -93,7 +93,7 @@ const metricas = [
     icon: TrendingUp,
     nombre: "ROAS",
     titulo: "Return on Ad Spend",
-    descripcion: "Cuántos pesos generás por cada peso invertido en publicidad. Un ROAS de 5x significa que por cada $100.000 COP invertidos, tu negocio genera $500.000 COP en ingresos. Es la métrica principal para medir rentabilidad."
+    descripcion: "Cuántos pesos generas por cada peso invertido en publicidad. Un ROAS de 5x significa que por cada $100.000 COP invertidos, tu negocio genera $500.000 COP en ingresos. Es la métrica principal para medir rentabilidad."
   },
   {
     icon: Target,
@@ -185,7 +185,7 @@ const CampanasPublicitariasCartagena = () => {
               </a>
               <Link to="/servicios/agencia-publicidad-cartagena">
                 <Button size="lg" variant="outline" className="text-lg px-8 py-6">
-                  Conocé nuestra agencia
+                  Conoce nuestra agencia
                 </Button>
               </Link>
             </div>
@@ -451,7 +451,7 @@ const CampanasPublicitariasCartagena = () => {
         <div className="container mx-auto max-w-5xl">
           <FadeInView direction="up">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-              Reportes mensuales: sabés exactamente qué pasa con tu inversión
+              Reportes mensuales: sabes exactamente qué pasa con tu inversión
             </h2>
           </FadeInView>
           <FadeInView direction="up" delay={0.1}>
@@ -484,7 +484,7 @@ const CampanasPublicitariasCartagena = () => {
               },
               {
                 titulo: "Acceso en tiempo real",
-                descripcion: "Además del reporte mensual, tenés acceso 24/7 al Business Manager y a las cuentas publicitarias. Podés verificar cualquier dato en cualquier momento sin depender de nosotros."
+                descripcion: "Además del reporte mensual, tienes acceso 24/7 al Business Manager y a las cuentas publicitarias. Puedes verificar cualquier dato en cualquier momento sin depender de nosotros."
               }
             ].map((item, i) => (
               <StaggerItem key={i}>
@@ -611,7 +611,7 @@ const CampanasPublicitariasCartagena = () => {
               ¿Listo para lanzar campañas que generen clientes reales?
             </h2>
             <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
-              Escribinos por WhatsApp y te hacemos un diagnóstico gratuito de tu negocio. Sin compromiso,
+              Escríbenos por WhatsApp y te hacemos un diagnóstico gratuito de tu negocio. Sin compromiso,
               sin presión de venta. Si vemos oportunidad, te proponemos una estrategia. Si no, te lo
               decimos con honestidad.
             </p>
