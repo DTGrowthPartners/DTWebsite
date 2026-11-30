@@ -12,8 +12,8 @@ import {
   WhatsAppLeadPreview,
 } from "@/components/home/ServicesHorizontal";
 // Anuncios reales publicados en Meta (DTGP y clientes)
-import adDtgpReels from "@/assets/ads/ad-dtgp-reels.webp";
-import adTatiRamos from "@/assets/ads/ad-tatiramos-ramo-grado.webp";
+import adDtgpReels from "@/assets/anuncios/historias/dtgp--meta-ads.webp";
+import adMarketplace from "@/assets/anuncios/feed/arismendy--banos-portatiles.webp";
 import Aurora from "@/components/effects/Aurora";
 import AnimatedCounter from "@/components/animations/AnimatedCounter";
 import SEO from "@/components/SEO";
@@ -114,12 +114,12 @@ const MarketplacePreview = () => (
     <div className="grid grid-cols-2 gap-1 px-2 pb-2 flex-1 min-h-0 overflow-hidden">
       <div className="rounded-md overflow-hidden ring-1 ring-[#0F76D6]/60 flex flex-col bg-white">
         <div className="relative h-[58%] min-h-0 overflow-hidden">
-          <img src={adTatiRamos} alt="Anuncio real de Floristería Tati Ramos en Marketplace" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={adMarketplace} alt="Anuncio real de Arismendy Andrade en Marketplace" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="p-1 leading-tight">
           <div className="text-[5.5px] text-[#0F76D6] font-semibold">Patrocinado</div>
-          <div className="text-[6.5px] font-semibold text-neutral-900 truncate">Tati Ramos</div>
-          <div className="text-[6px] text-neutral-500">$245.000</div>
+          <div className="text-[6.5px] font-semibold text-neutral-900 truncate">Arismendy Andrade</div>
+          <div className="text-[6px] text-neutral-500">Baños portátiles</div>
         </div>
       </div>
       {[0, 1, 2].map((i) => (
