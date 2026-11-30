@@ -50,7 +50,7 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-[#07060F]">
-      <div className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20 py-16">
+      <div className="max-w-[1600px] mx-auto px-8 md:px-16 lg:px-20 pt-12 pb-8 md:pt-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div className="space-y-4">
             <Link to="/" className="inline-flex py-2" id="logito">
@@ -102,21 +102,6 @@ const Footer = () => {
                 </Link>
               </li>
             </ul>
-            {/* Páginas locales: enlazarlas desde todo el sitio les da fuerza en Google */}
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 mt-8 mb-4">{t("footer.inCartagena")}</h4>
-            <ul className="space-y-2 text-[13px] text-white/55 font-body font-light">
-              {[
-                ["/servicios/agencia-marketing-digital-cartagena", "Agencia de marketing digital"],
-                ["/servicios/meta-ads-cartagena", "Meta Ads"],
-                ["/servicios/instagram-ads-cartagena", "Instagram Ads"],
-                ["/servicios/whatsapp-marketing-cartagena", "WhatsApp marketing"],
-                ["/servicios/pauta-digital-cartagena", "Pauta digital"],
-              ].map(([href, label]) => (
-                <li key={href}>
-                  <Link to={href} className="hover:text-white transition-colors">{label}</Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div>
@@ -144,6 +129,11 @@ const Footer = () => {
                     Prácticas
                   </span>
                 </Link>
+              </li>
+              <li>
+                <a href="/#preguntas-frecuentes" className="hover:text-white transition-colors">
+                  {t("footer.faq")}
+                </a>
               </li>
             </ul>
           </div>
@@ -181,14 +171,15 @@ const Footer = () => {
         </div>
 
         {/* Ciudades: sede en Cartagena + mercados que se atienden.
-            Cada ciudad se enlaza cuando tiene su página real. */}
-        <div className="mt-14 pt-10 border-t border-white/10 flex flex-col items-center gap-4 text-center">
+            Cada ciudad se enlaza cuando tiene su página real (Cartagena lleva
+            a la agencia local; las demás páginas de Cartagena se enlazan entre sí). */}
+        <div className="mt-10 pt-8 border-t border-white/10 flex flex-col items-center gap-4 text-center">
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 shrink-0">
             {t("footer.citiesLabel")}
           </span>
           <ul className="flex flex-wrap items-center justify-center gap-x-5 md:gap-x-3 gap-y-2 font-heading text-lg md:text-xl tracking-[-0.01em]">
             {[
-              { city: "Cartagena", hq: true },
+              { city: "Cartagena", hq: true, href: "/servicios/agencia-marketing-digital-cartagena" },
               { city: "Barranquilla", href: "/servicios/agencia-marketing-digital-barranquilla" },
               { city: "Bogotá" },
               { city: "Medellín" },
@@ -197,7 +188,7 @@ const Footer = () => {
               <li key={c.city} className="flex items-center gap-3">
                 {i > 0 && <span aria-hidden className="hidden md:inline text-[#26BDF0]/60">·</span>}
                 {"href" in c && c.href ? (
-                  <Link to={c.href} className="text-white/60 underline decoration-white/20 underline-offset-[6px] hover:text-white hover:decoration-[#26BDF0] transition-colors">
+                  <Link to={c.href} className={`${c.hq ? "text-white" : "text-white/60"} underline decoration-white/20 underline-offset-[6px] hover:text-white hover:decoration-[#26BDF0] transition-colors`}>
                     {c.city}
                   </Link>
                 ) : (
@@ -217,13 +208,13 @@ const Footer = () => {
         {/* Firma serif gigante, muy tenue — remate de página */}
         {/* Tamaño en unidades de contenedor (cqi): ocupa justo el ancho del
             footer en cualquier pantalla, sin quedar cortado. */}
-        <div aria-hidden className="mt-16 [container-type:inline-size] select-none">
+        <div aria-hidden className="mt-8 [container-type:inline-size] select-none">
           <div className="font-heading text-white/[0.06] text-[11cqi] leading-none whitespace-nowrap">
             DT Growth Partners
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-white/10 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+        <div className="mt-6 pt-6 border-t border-white/10 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
           <p>© {new Date().getFullYear()} DT Growth Partners · NIT 1143397563. {t("footer.copyright")}</p>
           <p className="mt-3">
             <Link to="/politica-de-privacidad" className="hover:text-white transition-colors">{t("footer.privacy")}</Link>
